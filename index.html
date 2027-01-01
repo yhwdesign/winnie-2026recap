@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WINNIE · 2026 RECAP</title>
+<meta name="claude:search" content="A 2026 year-in-review timeline page in a collage scrapbook style. A zigzag heartbeat-like line runs down the page with twelve month dots, alternating left and right. Clicking a dot spreads that month's cut-out photos around it, with white outlines that follow each figure. Includes a layout mode to drag photos and adjust their size.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#f6f3ea}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 20% 10%,#5b5a4c 0,transparent 55%),radial-gradient(ellipse at 90% 80%,#4f5a4a 0,transparent 50%),#3b3a32;font-family:'Noto Sans TC',sans-serif;color:#fff;overflow-x:hidden;min-height:100vh;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+header{position:relative;z-index:2;text-align:center;padding:44px 16px 14px}
+.title{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tile{background:var(--paper);color:var(--ink);font-weight:900;font-size:clamp(28px,8vw,44px);line-height:1;padding:6px 10px 8px;box-shadow:0 5px 12px rgba(0,0,0,.35);display:inline-block}
+.tile:nth-child(odd){transform:rotate(-3deg)}.tile:nth-child(even){transform:rotate(3deg)}
+.title.big .tile{font-size:clamp(44px,13vw,76px)}
+.mini{font-family:'Space Mono',monospace;font-size:clamp(20px,6vw,30px);font-weight:900;color:#fff;align-self:center;margin:0 4px}
+.deco{position:absolute;z-index:1;pointer-events:none}
+.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.tl{position:relative;z-index:2;width:min(92vw,460px);margin:0 auto;padding-bottom:80px}
+svg.line{position:absolute;left:0;top:0;overflow:visible}
+svg.line path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.node{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--c,#fff);border:3px solid #fff;cursor:pointer;padding:0;z-index:6;transition:transform .2s}
+.node:hover,.node.on{transform:scale(1.3)}
+.node.origin{width:30px;height:30px;margin:-15px 0 0 -15px;border-color:#fff}
+.node.on{box-shadow:0 0 0 4px rgba(255,255,255,.5)}
+.tag{position:absolute;transform:translateY(-50%) rotate(-2deg);background:#fff;color:var(--ink);font-weight:900;font-size:15px;padding:3px 10px 4px;box-shadow:0 3px 8px rgba(0,0,0,.3);white-space:nowrap;z-index:6;pointer-events:none;transition:transform .2s}
+.tag small{font-family:'Space Mono',monospace;font-weight:400;font-size:11px;margin-left:6px;opacity:.7}
+.node:hover+.tag{transform:translateY(-50%) rotate(0deg) scale(1.08)}
+.burst{position:absolute;width:0;height:0;z-index:4}
+.pc{position:absolute;left:0;top:0;width:var(--sz);transform:translate(-50%,-50%) scale(0) rotate(0deg);transition:transform .8s cubic-bezier(.2,1.25,.4,1);pointer-events:none}
+.burst.open .pc.show{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));pointer-events:auto}
+.pc img,.pc .paper{transition:transform .25s ease}
+.pc.show:hover img,.pc.show:hover .paper{transform:scale(1.12)}
+/* 去背照片：白邊沿著去背輪廓走 */
+.pc img{display:block;width:100%;height:auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(1.4px 1.4px 0 #fff) drop-shadow(-1.4px -1.4px 0 #fff) drop-shadow(1.4px -1.4px 0 #fff) drop-shadow(-1.4px 1.4px 0 #fff) drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@media (max-width:600px){.pc img{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 5px rgba(0,0,0,.3))}}
+.burst.open .pc{will-change:transform}
+/* 占位卡片：白紙撕碎邊 */
+.paper{background:#fff;padding:10px 9px 12px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.paper .ph{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--sz)*.15);color:#111}
+.tape{display:none!important;position:absolute;left:50%;width:66%;height:calc(var(--sz)*.17);margin-left:-33%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--sz)*.09);color:#111;white-space:nowrap;overflow:hidden;transform:rotate(var(--tr));box-shadow:0 1px 2px rgba(0,0,0,.12);opacity:.92}
+.cut{display:inline-flex;align-items:center;justify-content:center;width:clamp(46px,12vw,66px);height:clamp(58px,15vw,82px);margin:0 3px;font-weight:900;font-size:clamp(34px,9.5vw,50px);color:#111;clip-path:polygon(4% 2%,96% 0,100% 94%,6% 100%,0 40%)}
+.cut:nth-child(odd){transform:rotate(-5deg)}.cut:nth-child(even){transform:rotate(4deg)}
+.cut.c1{background:#ffd84d}.cut.c2{background:#ff8fc0}.cut.c3{background:#7fc4ff}.cut.c4{background:#b7f07d}.cut.c5{background:#ff9a4d}.cut.c6{background:#c9a6ff}
+.chrome-row{display:flex;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.chrome{display:inline-block;font-weight:900;font-size:clamp(52px,15vw,84px);line-height:1.1;padding:0 4px;background:linear-gradient(120deg,#fff4ff 0%,#d9a6ff 16%,#6d2fb0 34%,#ffd3f5 48%,#4b1d86 62%,#f6b8ff 78%,#a8e4ff 92%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.25);filter:drop-shadow(0 5px 6px rgba(20,0,40,.55))}
+.chrome-row.big .chrome{font-size:clamp(60px,18vw,100px)}
+.title-img{display:block;width:min(94vw,680px);height:auto;margin:0 auto;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.fl{position:absolute;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));animation:flt 6s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.hdr{position:relative;width:min(94vw,680px);aspect-ratio:1672/940;margin:0 auto}
+.tt{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.tt-recap{clip-path:inset(30% 0 0 0);animation:recapIn 1.6s cubic-bezier(.3,1.2,.5,1) both}
+.tt-l{position:relative;display:block;width:auto;height:clamp(44px,9vw,84px);max-width:none;animation:letterIn .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(1.6s + var(--i)*.3s)}
+.tt-l:nth-child(odd){transform:rotate(-2deg)}.tt-l:nth-child(even){transform:rotate(2deg)}
+@keyframes recapIn{0%{transform:scale(.4);opacity:0}40%{transform:scale(1.07);opacity:1}65%{transform:scale(.97)}85%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes letterIn{from{transform:translateY(-40px) scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.tl{opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s ease}
+.tl.in{opacity:1;transform:none}
+.tl:not(.in) svg.line path{animation-play-state:paused}
+.hdr{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:0;min-height:clamp(340px,92vw,470px);justify-content:center}
+.wn{position:relative;width:70%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 2px}
+.rc{display:block;width:100%;height:auto;animation:recapIn 1.6s cubic-bezier(.3,1.2,.5,1) both}
+.sdL,.sdR{display:contents}
+.sdL{left:0;align-items:flex-start}.sdR{right:0;align-items:flex-end}
+.sd{position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:block;width:auto;height:calc(var(--h) * var(--k,1));filter:drop-shadow(0 5px 6px rgba(0,0,0,.35));animation:sdIn .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}
+@keyframes sdIn{from{transform:scale(0) rotate(calc(var(--r) - 14deg));opacity:0}to{transform:rotate(var(--r));opacity:1}}
+#stkLayer{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.stk{position:absolute;opacity:.95;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.stk svg{display:block;width:100%;height:auto}
+.sdedit .sd{pointer-events:auto;cursor:grab;animation:none!important;touch-action:none}
+.sdedit .sd.sdsel{outline:2px dashed #ffe066;outline-offset:4px}
+.sdbtn{position:fixed;left:12px;bottom:12px;z-index:20;background:#9fe7ff;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.35);cursor:pointer}
+.sdp{position:fixed;left:12px;bottom:60px;z-index:21;width:min(92vw,330px);background:#fff;color:#111;padding:12px 14px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.45);font-size:13px}
+.sdp[hidden]{display:none}
+.sdp label{display:flex;align-items:center;gap:8px;margin:6px 0}
+.sdp input[type=range]{flex:1}
+.sdp button{border:0;border-radius:8px;padding:7px 10px;font-weight:700;background:#111;color:#fff;cursor:pointer;font-size:13px;margin:4px 4px 0 0}
+.sdp textarea{width:100%;height:110px;font-family:'Space Mono',monospace;font-size:11px;margin-top:6px}
+@media (max-width:600px){.sd{height:calc(var(--h) * var(--k,1) * .75)}}
+footer{position:relative;z-index:2;pointer-events:none;text-align:center;font-family:'Space Mono',monospace;font-size:12px;opacity:.6;padding:0 0 40px}
+
+/* 排版模式 */
+.editing .pc{pointer-events:auto;cursor:grab;transition:none!important;touch-action:none}
+.editing .pc.sel{outline:2px dashed #ffe066;outline-offset:4px}
+.edbtn{position:fixed;right:12px;bottom:12px;z-index:20;background:#ffe066;color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.35);cursor:pointer}
+.ed{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:21;width:min(94vw,380px);background:#fff;color:#111;padding:12px 14px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.45);font-size:13px}
+.ed[hidden]{display:none}
+.editing .tl{padding-bottom:42vh}
+.editing .ed{top:8px;bottom:auto;max-height:44vh;overflow-y:auto}
+.ed-h{font-weight:900;margin-bottom:6px}
+.ed-row{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.ed label{display:flex;align-items:center;gap:8px;width:100%}
+.ed input[type=range]{flex:1}
+.ed button{border:0;border-radius:8px;padding:7px 10px;font-weight:700;background:#111;color:#fff;cursor:pointer;font-size:13px}
+.ed button.ghost{background:#e9e6dc;color:#111}
+.ed textarea{width:100%;height:120px;font-family:'Space Mono',monospace;font-size:11px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="deco star" style="left:6%;top:120px;width:54px;height:54px;background:#ff5a8a;transform:rotate(12deg)"></div>
+<div class="deco star" style="right:8%;top:260px;width:40px;height:40px;background:#7fd3ff;transform:rotate(-8deg)"></div>
+<div class="deco star" style="left:12%;top:720px;width:34px;height:34px;background:#ffe066"></div>
+<div class="deco star" style="right:10%;top:1100px;width:60px;height:60px;background:#8fe39a;transform:rotate(20deg)"></div>
+
+<header>
+  <div class="hdr" role="img" aria-label="WINNIE 2026 RECAP">
+    <div class="wn">
+      <img class="tt-l" style="--i:0" src="img/36d75be4ebc31e7d3701b7efee81d45c.png" alt="W">
+      <img class="tt-l" style="--i:1" src="img/edaaa958b63ebe9e58c1e3472d8e8484.png" alt="I">
+      <img class="tt-l" style="--i:2" src="img/1a58add0931a45b5d1d1f6e3f9a431d7.png" alt="N">
+      <img class="tt-l" style="--i:3" src="img/5f30ca2fbd4962abfcb76e6c5b5cc58b.png" alt="N">
+      <img class="tt-l" style="--i:4" src="img/fb40b67a4f3df3c05e67b29ee9f57c38.png" alt="I">
+      <img class="tt-l" style="--i:5" src="img/392b6a2c39cf9542f099c63555e26a3b.png" alt="E">
+    </div>
+    <img class="rc" src="img/571a8419d2afe20898480fe8ea41a5f8.webp" alt="">
+    <div class="sdL">
+      <img class="sd" style="--h:clamp(54px,11vw,96px);--r:-5deg;--d:3.9s" src="img/0df32284a11d23633e4e834bcc0249bb.png" alt="">
+      <img class="sd" style="--h:clamp(64px,13vw,104px);--r:4deg;--d:4.4s" src="img/40cafe8c7ea0c204b9ab7ec9174e0c3b.png" alt="">
+      <img class="sd" style="--h:clamp(64px,13vw,104px);--r:-3deg;--d:4.9s" src="img/3454f83a4bf00955c9872cf95e6132fd.png" alt="">
+    </div>
+    <div class="sdR">
+      <img class="sd" style="--h:clamp(96px,22vw,160px);--r:3deg;--d:4.15s" src="img/fc47637f0ed31631f0433397a4189289.png" alt="">
+      <img class="sd" style="--h:clamp(50px,10vw,80px);--r:-4deg;--d:4.65s" src="img/b67fc4dcc3cfef565c513aa180ed9369.png" alt="">
+      <img class="sd" style="--h:clamp(80px,16vw,120px);--r:5deg;--d:5.15s" src="img/09d790c004e7b7547614d37b4a2d1153.png" alt="">
+      <img class="sd" style="--h:clamp(50px,10vw,80px);--r:-3deg;--d:5.4s" src="img/a5c7904bde4ef82ea57f1517f8786db4.png" alt="">
+    </div>
+  </div>
+</header>
+
+<main class="tl" id="tl"></main>
+
+<footer>2026 · 12 months</footer>
+
+<button class="edbtn" id="edBtn">排版模式</button>
+<div class="ed" id="ed" hidden>
+  <div class="ed-h">排版模式：點照片可拖曳，用滑桿調整</div>
+  <div class="ed-row"><span>目前選取：</span><b id="edSel">未選取</b></div>
+  <label>大小 <input type="range" id="edSz" min="40" max="260" value="130"><span id="edSzV">130</span></label>
+  <label>旋轉 <input type="range" id="edR" min="-30" max="30" value="0"><span id="edRV">0</span></label>
+  <div class="ed-row">
+    <button class="ghost" id="edDel">清除此張（恢復隨機）</button>
+    <button id="edCopy">產生設定</button>
+    <button class="ghost" id="edExit">結束</button>
+  </div>
+  <textarea id="edOut" hidden readonly></textarea>
+  <div id="edMsg" style="font-size:12px;opacity:.7"></div>
+</div>
+
+<script>
+// ===== 背景貼紙（愛心、花、寶石、星星、球、櫻桃）=====
+(function(){
+  const PAL=['#ff5a8a','#7fd3ff','#ffe066','#8fe39a','#ff7a3d','#b28bff','#ffffff','#ff9ecb','#4a7bd8','#ffb3c6'];
+  const SHAPE_FLAT={
+    heart:c=>`<svg viewBox="0 0 100 100"><path d="M50 90C12 64 2 44 10 26 20 6 44 6 50 26 56 6 80 6 90 26 98 44 88 64 50 90Z" fill="${c}"/><ellipse cx="30" cy="30" rx="8" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 30 30)"/></svg>`,
+    flower:c=>{let p='';for(let i=0;i<5;i++){p+=`<ellipse cx="50" cy="26" rx="17" ry="22" fill="${c}" transform="rotate(${i*72} 50 50)"/>`;}return `<svg viewBox="0 0 100 100">${p}<circle cx="50" cy="50" r="13" fill="#ffe066"/></svg>`;},
+    star:c=>`<svg viewBox="0 0 100 100"><polygon points="50,4 62,36 96,38 69,58 79,94 50,73 21,94 31,58 4,38 38,36" fill="${c}"/></svg>`,
+    gem:c=>`<svg viewBox="0 0 100 100"><polygon points="30,8 70,8 94,38 50,94 6,38" fill="${c}"/><polygon points="30,8 50,38 70,8" fill="#fff" opacity=".35"/><polygon points="50,38 30,8 6,38" fill="#fff" opacity=".2"/></svg>`,
+    ball:c=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${c}"/><ellipse cx="34" cy="32" rx="12" ry="8" fill="#fff" opacity=".6" transform="rotate(-30 34 32)"/></svg>`,
+    cherry:c=>`<svg viewBox="0 0 100 100"><path d="M50 10 Q58 30 70 40" stroke="#4a8f3a" stroke-width="5" fill="none"/><circle cx="34" cy="70" r="20" fill="${c}"/><circle cx="68" cy="66" r="20" fill="${c}"/><ellipse cx="28" cy="62" rx="5" ry="3" fill="#fff" opacity=".6"/></svg>`
+  };
+  let _uid=0;
+  const grad=c=>{const id='sg'+(++_uid);return {id,d:`<defs><radialGradient id="${id}" cx="35%" cy="28%" r="75%"><stop offset="0%" stop-color="#fff"/><stop offset="25%" stop-color="${c}"/><stop offset="100%" stop-color="#1a1030" stop-opacity=".6"/></radialGradient></defs>`};};
+  const SHAPE={
+    heart:c=>{const g=grad(c);return `<svg viewBox="0 0 100 100">${g.d}<path d="M50 90C12 64 2 44 10 26 20 6 44 6 50 26 56 6 80 6 90 26 98 44 88 64 50 90Z" fill="url(#${g.id})" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><ellipse cx="28" cy="28" rx="9" ry="5" fill="#fff" opacity=".9" transform="rotate(-35 28 28)"/></svg>`;},
+    flower:c=>{const g=grad(c);let p='';for(let i=0;i<5;i++){p+=`<ellipse cx="50" cy="26" rx="17" ry="22" fill="url(#${g.id})" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" transform="rotate(${i*72} 50 50)"/>`;}return `<svg viewBox="0 0 100 100">${g.d}${p}<circle cx="50" cy="50" r="14" fill="#ffe066"/><circle cx="46" cy="45" r="4" fill="#fff" opacity=".9"/></svg>`;},
+    star:c=>{const g=grad(c);return `<svg viewBox="0 0 100 100">${g.d}<polygon points="50,4 62,36 96,38 69,58 79,94 50,73 21,94 31,58 4,38 38,36" fill="url(#${g.id})" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/><ellipse cx="42" cy="30" rx="6" ry="3" fill="#fff" opacity=".9" transform="rotate(-25 42 30)"/></svg>`;},
+    gem:c=>{const g=grad(c);return `<svg viewBox="0 0 100 100">${g.d}<polygon points="30,8 70,8 94,38 50,94 6,38" fill="url(#${g.id})" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><polygon points="30,8 50,38 70,8" fill="#fff" opacity=".35"/><polygon points="6,38 50,38 30,8" fill="#fff" opacity=".2"/><polygon points="50,38 94,38 50,94" fill="#000" opacity=".12"/><polygon points="30,8 38,22 22,22" fill="#fff" opacity=".9"/></svg>`;},
+    ball:c=>{const g=grad(c);return `<svg viewBox="0 0 100 100">${g.d}<circle cx="50" cy="50" r="46" fill="url(#${g.id})"/><ellipse cx="34" cy="30" rx="12" ry="7" fill="#fff" opacity=".9" transform="rotate(-30 34 30)"/></svg>`;},
+    cherry:c=>{const g=grad(c);return `<svg viewBox="0 0 100 100">${g.d}<path d="M50 10 Q58 30 70 40" stroke="#4a8f3a" stroke-width="5" fill="none"/><circle cx="34" cy="70" r="20" fill="url(#${g.id})"/><circle cx="68" cy="66" r="20" fill="url(#${g.id})"/><ellipse cx="26" cy="62" rx="5" ry="3" fill="#fff" opacity=".9"/></svg>`;}
+  };
+  const KINDS=Object.keys(SHAPE);
+  let seed=7;
+  const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  const layer=document.createElement('div');
+  layer.id='stkLayer';
+  layer.setAttribute('aria-hidden','true');
+  for(let i=0;i<0;i++){
+    const el=document.createElement('div');
+    el.className='stk';
+    const k=KINDS[Math.floor(rnd()*KINDS.length)];
+    const c=PAL[Math.floor(rnd()*PAL.length)];
+    const size=18+rnd()*34;
+    el.style.left=(rnd()*100)+'%';
+    el.style.top=(rnd()*100)+'%';
+    el.style.width=size+'px';
+    el.style.transform=`rotate(${Math.round(rnd()*360)}deg)`;
+    el.innerHTML=SHAPE[k](c);
+    layer.appendChild(el);
+  }
+  [['446235daa3b5a9a1c3c44102168c641d',64,'left:3%;top:12%'],['84358133129f0326db36a2b257cb3d59',56,'right:4%;top:30%'],['4ce204d7663b3b1cf94d2a5c1fdf5a55',60,'left:5%;top:52%'],['e6a0235053dc6341541b2f0b4d13c671',52,'right:3%;top:70%'],['340ed6e9adce8373fd784ef483200174',58,'left:4%;top:86%'],['4d7af312f81d7af10a9c46a1154c6a39',50,'right:6%;top:20%']].forEach(([id,w,pos],i)=>{const im=document.createElement('img');im.src='img/'+id+'.png';im.alt='';im.className='fl';im.style.cssText=pos+';width:'+w+'px;animation-delay:'+(-i*1.3)+'s';layer.appendChild(im);});
+  document.body.prepend(layer);
+})();
+
+// ===== 照片設定 =====
+// photos 每一張：{ src:"圖片網址", tape:{...}(可省略), side:"top"/"bottom"(可省略) }
+const MONTHS = [
+  {name:'1 月', season:'冬', photos:[
+    {src:'img/4236e28f0348dca45b33cc3c34be9cff.webp'},
+    {src:'img/8e348c83bf1715f4bb34e353502813d4.webp'},
+    {src:'img/b5e303822bc963ec432c843bf8fe87d9.webp'},
+    {src:'img/932ab78d6554538998a0bdb9a11ef1fb.webp'},
+    {src:'img/8f723709bc49d930c4f439bf1f32488a.webp'},
+    {src:'img/a969db71e7599bc5fcadaee3c23818c8.webp'},
+    {src:'img/35acda64b5fbac64a5222569b703c488.webp'},
+    {src:'img/de3edba0bb4278c6361f3f365e72c41d.webp'}
+  ]},
+  {name:'2 月', season:'冬', photos:[
+    {src:'img/43b176f010779ad6b1d9e9a44c808fe5.webp'},
+    {src:'img/d259b16f227dcbe466a90d975708824e.webp'},
+    {src:'img/b5cb574f9d6d385433d3370de0384f68.webp'},
+    {src:'img/e2fa34fef54c1aafa32ddfc47209d5f2.webp'},
+    {src:'img/f1853cb18525e474a40e025e66c3a5c2.webp'},
+    {src:'img/d0a47d15f1b7f990bc040725464f4fbe.webp'},
+    {src:'img/3cd579cf6476afd943f0285de4ff3e95.webp'}
+  ]},
+  {name:'3 月', season:'春', photos:[
+    {src:'img/776141e0725f0b5a93ec8145669d53a2.webp'},
+    {src:'img/91c8e1418e9a1d66ac4180807717b6e7.webp'},
+    {src:'img/c1f6ec192f0c4b7f6dab6c30d18770dd.webp'},
+    {src:'img/2d1fd3d59ae3fddfccc99056fa1341ee.webp'},
+    {src:'img/260551654c12cea2e1247bb7d5fb46f8.webp'},
+    {src:'img/2ae3a94eb87da0d0c96867518109d8f6.webp'},
+    {src:'img/712d2c682bea5b45213349e0adf82942.webp'},
+    {src:'img/4fae8a25417fa654dd05c9f951578a09.webp'},
+    {src:'img/8fac6a15f08a94d943ec5cebef2fd468.webp'},
+    {src:'img/6dd7da0891ea96ce2277ea5c720c5ae2.webp'},
+    {src:'img/b2eaa13bd5816d2e03006670d710a9fa.webp'},
+    {src:'img/94b7988c6cedebb298adc18112a3772d.webp'},
+    {src:'img/dcfe5efd235a7af37aa0824d62576bbf.webp'},
+    {src:'img/d4d32fed9f5a67892e1922a193d964f0.webp'}
+  ]},
+  {name:'4 月', season:'春', photos:[
+    {src:'img/3d5da77e88e38e381e9392ea7da9e82d.webp'},
+    {src:'img/de641ba02f55b1dd23d385d53636bddd.webp'},
+    {src:'img/4306c12dfdd3a8aa7899cc5359366f02.webp'},
+    {src:'img/4db5c1793b2a0f4c87a79d9bc2732990.webp'},
+    {src:'img/75d2e78e3df4f41c5a873c40f8afec8a.webp'},
+    {src:'img/8ce3e3d4e2d6252fd0440a1093f03776.webp'},
+    {src:'img/81de5b77acfe45889cf4432ca2e7e9ac.webp'},
+    {src:'img/d0e1fe9eff090291e94ceffcf42b4a26.webp'},
+    {src:'img/879a5469cdbd646d9ee8a1c420222dc1.webp'},
+    {src:'img/86f91622a478259c7f38f65aff1cbe83.webp'},
+    {src:'img/2bb6db44b794af56cdca331efa2f61f2.webp'},
+    {src:'img/31b249efa14aed27cd9fd9fc0de8e50f.webp'},
+    {src:'img/451d8f9364737811cab260e2d8f7cb04.webp'},
+    {src:'img/8a71663448a98c69da37444957021652.webp'},
+    {src:'img/5781113966281a726f79ae0fe42dad4c.webp'},
+    {src:'img/0b7a018806105126cd5bc0cd6b8bd13d.webp'}
+  ]},
+  {name:'5 月', season:'春', photos:[
+    {src:'img/77ec115064263d7a44780d31a4069b67.webp'},
+    {src:'img/da50132370832d85b9da50b7c55de2f8.webp'},
+    {src:'img/9385d1b2e2e6e48433b7ca7ccc9ebfba.webp'},
+    {src:'img/7fbbeb08ea9ead447a3562805059c870.webp'},
+    {src:'img/2d45ccc0689610795240e2a2e57852d2.webp'},
+    {src:'img/69f8c5d9b7489f0d4b09fb2db63e91ee.webp'},
+    {src:'img/51aa1e00f10f29ea40415952f0ea11fb.webp'},
+    {src:'img/d2cb2d5c888ab38db82df814bfa4993e.webp'}
+  ]},
+  {name:'6 月', season:'夏', photos:[
+    {src:'img/1459b2aae2eca5f176844f0297ce3b1c.webp'},
+    {src:'img/d62594edb500be3abcc4915a2287a684.webp'},
+    {src:'img/0d6d9982bd8aab36e76d6d019499d11f.webp'},
+    {src:'img/407fb07652725d77c7a60f8e673aadd9.webp'},
+    {src:'img/68b9fee60699633433ae71127f84c27d.webp'},
+    {src:'img/f2d2da20f0330491c66dcf5da4af0dcd.webp'},
+    {src:'img/84672e9de0cfbe724909ccb854bf2e82.webp'},
+    {src:'img/2b1eef562b0535586e069bc406144308.webp'},
+    {src:'img/5a9ead9ff96a332d89f8cf4e0e14b370.webp'},
+    {src:'img/ad5a0d9595e6aff5ed98720b038674a2.webp'}
+  ]},
+  {name:'7 月', season:'夏', photos:[
+    {src:'img/0dce234c875d19c9d727a7fd9b7056bc.webp'},
+    {src:'img/2426fd6699d52332ef15e46744980a79.webp'},
+    {src:'img/d4d62a90616eb1d579044e9c780012b8.webp'},
+    {src:'img/b0c7cb99b637fd6657b1973d15f79c99.webp'},
+    {src:'img/99dcac4a43475644794a8b3d8e975e44.webp'},
+    {src:'img/eece469b313cbd17ecdcb019d113dc1c.webp'},
+    {src:'img/af55639c8554975e76d0d50a3edcb2d8.webp'},
+    {src:'img/058890c129b439e5be9f151c79bf0872.webp'},
+    {src:'img/0daed26e26d3ca855a08c41121a927c4.webp'},
+    {src:'img/57a1f6a9176a48c84ed78f1a6e9f6b32.webp'},
+    {src:'img/80fd24d0c7a52566a04c5473176e2e57.webp'},
+    {src:'img/5a9f5540c112e00560546502c19dce65.webp'}
+  ]},
+  {name:'8 月', season:'夏', photos:[{src:'img/914783a4838ce9820240e7cbe305f9a9.webp'},{src:'img/4a85717c8487ef2cf736178d762d9f1f.webp'},{src:'img/623e930acc24f38ed818efa0a0a5a5b7.webp'},{src:'img/73145d3af63d4a150b26fa995c5d0961.webp'},{src:'img/8bf5ba143a526c2f4486680378f4234f.webp'},{src:'img/2df09adc2decfb4d08f878e44a7c2ba9.webp'},{src:'img/a1bcf1f6f2aac58732256a248f108892.webp'},{src:'img/779489eda8d9505056802c467c3672cf.webp'},{src:'img/9921b91f0cb873d7693012f91496f6f5.webp'},{src:'img/6aecb5c8549a20bd3c384ff0a2e04b0c.webp'}]},
+  {name:'9 月', season:'秋', photos:[{src:'img/0f8d3bec6e096f2c5a17a138bd44619d.webp'},{src:'img/efda9e5f8e868299a85ebb8bee8c3be1.webp'},{src:'img/8d6b45aa97939e170caf383241145052.webp'},{src:'img/5babb70214298837629bb2d61e33388a.webp'},{src:'img/f2398b3f356ed67cdf29ca287205daae.webp'},{src:'img/411e9d42f27de7ff62b4bcddb434d69e.webp'},{src:'img/577b201c024ba690e2604ed7d42ca24d.webp'},{src:'img/233fadf7ed7b0eb993d2002d665b4666.webp'},{src:'img/b24a3972e074fe2f0767f7025243815e.webp'},{src:'img/afcde897e6d610cd0257dfe0dd9d06a6.webp'},{src:'img/eec4700407ad95154dc41a095d63424c.webp'}]},
+  {name:'10 月', season:'秋', photos:[{src:'img/118fb7f2de6fab73821e1ae4b42a6c15.webp'},{src:'img/cdd1c10feb0d8a78327325ec430da29c.webp'},{src:'img/c6a0b45906755e92aadeb5d07b4e2b31.webp'},{src:'img/6bdd397baaa6ca861a0c0c631f379a5d.webp'},{src:'img/c3e152e1c5d1e92654ced3bec5928a4f.webp'},{src:'img/dbc6c94c7412762f95f0698cc2280272.webp'},{src:'img/8ca70a52dd5e42003f0d77bb9ea2f4d9.webp'},{src:'img/9f0f685cbd65bc7f551cf6d4c3a42e6a.webp'},{src:'img/eee7bd9e539a579bb3bc34546638f8f4.webp'},{src:'img/1de51a6c52647e10eaf97ff2c7835085.webp'},{src:'img/66339e318aa2c72c09d50fcf8ca3b5f2.webp'},{src:'img/ef754aee56b35ef0a4243c87126ea255.webp'},{src:'img/9b6e6801076901b4501ba04f305ac3f1.webp'},{src:'img/c1d0ff7a9295e0d783a4635289650b1c.webp'}]},
+  {name:'11 月', season:'秋', photos:[{src:'img/7664e0fbf3419e1dfb9a53a52e9d116a.webp'},{src:'img/07122a23577a0a1f2b88f1158ae128a2.webp'},{src:'img/136c16c71703d194b3b9ca89e4ad2971.webp'},{src:'img/672aa5fadbb45caf99c567e80f3d33a0.webp'},{src:'img/9c73b430fbabfcae2d0f2cbd67729a5b.webp'},{src:'img/06d179247ee1b1a82211fcfc8c27a4db.webp'},{src:'img/b956038895d7e24ee852be4394d0a48e.webp'},{src:'img/61dba5f3a5def23e992936983859500e.webp'},{src:'img/96eb3bca6a575b8f491e68e60de95feb.webp'},{src:'img/3316d4836c6111136cbf26ccf225242e.webp'},{src:'img/1e207ccd74e72b3d29cb8a804082e2d3.webp'},{src:'img/240e03e5cf4b7c36e6e44cbc90ad04d7.webp'},{src:'img/6c719b3ae30c70e21b38fd742c08dbf2.webp'},{src:'img/d09da5feca7b848ec5bd403b25949e03.webp'},{src:'img/feed6ebc4184350764afa6866a022610.webp'},{src:'img/01943a750178f1debd6981dcfe43db58.webp'},{src:'img/bf56b8cc8b478312d392075f500404e8.webp'},{src:'img/e3399eb4de6201f90001ecc7251d235a.webp'}]},
+  {name:'12 月', season:'冬', photos:[{src:'img/ed49932ebb4a60613df58e3533126ddb.webp'},{src:'img/6618c844c9c7e6347177a59600e49720.webp'},{src:'img/71c09b76d2128881542f28a6c0928e23.webp'},{src:'img/4297bd8c25f2a7325f3f4f9fcc16742f.webp'},{src:'img/de119b0c8ea5546ad61cd72bd3918f47.webp'},{src:'img/396c9d5b67ea97f447df2aae898d69de.webp'},{src:'img/8cd90814ae6b8e051227f765af4fcc9d.webp'},{src:'img/90bfdc0882c41ff58eb0fd20c071b6de.webp'},{src:'img/6f7557dfb3b9349d38a760e48cdf768d.webp'},{src:'img/d718325eff5f19398ed095b15e80fbc5.webp'},{src:'img/f6bdddc49007382649e1c29df4331054.webp'},{src:'img/9265319bb4983e4c5b6745190aebb3cd.webp'},{src:'img/f29f1a8d765e4c560f26d76f9ad4acc2.webp'},{src:'img/bcfee3955566abc22f67536c6ee837d7.webp'},{src:'img/523fdfdb339a1f5a759a3aa1c25a28b9.webp'},{src:'img/f4944541766a9f5bb2457f51ea554741.webp'},{src:'img/fbe3d1261a4e6914c9a3b68c848d9b59.webp'}]}
+];
+
+// 排版模式產生的設定會貼在這裡（固定擺放）。格式：{ 月份索引: { items: { 照片序號: {nx, y, nw, r} } } }
+// nx = 照片中心相對於節點的水平位置 ÷ 時間軸寬度（負數在左側）；y = 垂直位置（px）；nw = 寬度 ÷ 時間軸寬度；r = 旋轉角度
+const DEFAULT_LAYOUT_PREV = {
+ "0": {
+  "items": {
+   "0": {"nx": 0.326, "y": -33, "nw": 0.4391, "r": -0.3},
+   "1": {"nx": 0.9959, "y": 150, "nw": 0.3, "r": 5.3},
+   "2": {"nx": 1.2681, "y": 7, "nw": 0.3, "r": 3.6},
+   "3": {"nx": 0.7866, "y": -21, "nw": 0.4543, "r": 5.4},
+   "4": {"nx": -0.05, "y": 130, "nw": 0.3543, "r": 6.7},
+   "5": {"nx": -0.9498, "y": 33, "nw": 0.3, "r": -6.1},
+   "6": {"nx": -0.5562, "y": -31, "nw": 0.2913, "r": 7.6},
+   "7": {"nx": -0.4976, "y": 156, "nw": 0.2978, "r": -6.2}
+  }
+ },
+ "1": {
+  "items": {
+   "0": {"nx": 0.8606, "y": -32, "nw": 0.3, "r": 6.3},
+   "1": {"nx": -0.4561, "y": -20, "nw": 0.3, "r": 3.9},
+   "2": {"nx": -1.3972, "y": -31, "nw": 0.3, "r": -7.9},
+   "3": {"nx": 0.273, "y": 122, "nw": 0.3, "r": -6.5},
+   "4": {"nx": -0.9625, "y": 37, "nw": 0.5109, "r": -3.5},
+   "5": {"nx": 0.0508, "y": -107, "nw": 0.2239, "r": -9.8},
+   "6": {"nx": 0.4707, "y": -49, "nw": 0.2674, "r": -3.7}
+  }
+ },
+ "2": {
+  "items": {
+   "0": {"nx": -0.7698, "y": 2, "nw": 0.1326, "r": -6.7},
+   "1": {"nx": -0.3998, "y": -22, "nw": 0.1609, "r": 4.1},
+   "2": {"nx": 0.8254, "y": 102, "nw": 0.2109, "r": 3},
+   "3": {"nx": 0.455, "y": -8, "nw": 0.237, "r": 3},
+   "4": {"nx": 1.3544, "y": -92, "nw": 0.3413, "r": 7.9},
+   "5": {"nx": -1.0523, "y": 106, "nw": 0.2087, "r": 0.6},
+   "6": {"nx": -0.5683, "y": -100, "nw": 0.187, "r": 2},
+   "7": {"nx": -1.038, "y": -92, "nw": 0.2283, "r": 7.5},
+   "8": {"nx": -0.6199, "y": 149, "nw": 0.2217, "r": -6.7},
+   "9": {"nx": -0.2571, "y": 144, "nw": 0.1913, "r": -4.1},
+   "10": {"nx": 1.4809, "y": 110, "nw": 0.1826, "r": 2.5},
+   "11": {"nx": 1.1518, "y": 106, "nw": 0.2283, "r": -7.7},
+   "12": {"nx": 0.0989, "y": 115, "nw": 0.2348, "r": -9.2},
+   "13": {"nx": 0.8594, "y": -69, "nw": 0.287, "r": -9}
+  }
+ },
+ "3": {
+  "items": {
+   "0": {"nx": -1.0637, "y": -116, "nw": 0.3, "r": -3.6},
+   "1": {"nx": 0.4612, "y": -80, "nw": 0.3, "r": 2.2},
+   "2": {"nx": 0.1908, "y": -84, "nw": 0.1913, "r": -1.6},
+   "3": {"nx": 0.1687, "y": 103, "nw": 0.2478, "r": -1.3},
+   "4": {"nx": -0.2201, "y": 13, "nw": 0.3, "r": 2.6},
+   "5": {"nx": -0.5924, "y": 47, "nw": 0.2674, "r": -7.6},
+   "6": {"nx": -1.0899, "y": 111, "nw": 0.1739, "r": -6.7},
+   "7": {"nx": -0.8518, "y": 58, "nw": 0.2022, "r": 0.3},
+   "8": {"nx": 1.0509, "y": 10, "nw": 0.2152, "r": -2.6},
+   "9": {"nx": 0.7308, "y": 21, "nw": 0.2043, "r": -2},
+   "10": {"nx": 0.6514, "y": 132, "nw": 0.5043, "r": 9.4},
+   "11": {"nx": -0.7737, "y": -76, "nw": 0.1435, "r": 5},
+   "12": {"nx": -1.493, "y": -46, "nw": 0.174, "r": -2.6},
+   "13": {"nx": -1.276, "y": 42, "nw": 0.174, "r": 2.7},
+   "14": {"nx": 1.0375, "y": -136, "nw": 0.1848, "r": -8.5},
+   "15": {"nx": -1.5062, "y": 108, "nw": 0.174, "r": -2}
+  }
+ },
+ "4": {
+  "items": {
+   "0": {"nx": -0.4023, "y": 174, "nw": 0.3, "r": 7.7},
+   "1": {"nx": 1.3309, "y": 35, "nw": 0.1978, "r": -30},
+   "2": {"nx": 0.8131, "y": 33, "nw": 0.2565, "r": -10},
+   "3": {"nx": 1.0446, "y": 152, "nw": 0.337, "r": 3},
+   "4": {"nx": -0.0095, "y": 133, "nw": 0.3, "r": 3.7},
+   "5": {"nx": -0.9511, "y": 37, "nw": 0.3152, "r": -7.6},
+   "6": {"nx": -0.8782, "y": 155, "nw": 0.3652, "r": -4},
+   "7": {"nx": -0.5793, "y": 55, "nw": 0.2043, "r": 6.8}
+  }
+ }
+};
+
+const DEFAULT_LAYOUT = {
+0:{items:{0:{nx:0.323,y:-13,nw:0.6844,r:-0.3},1:{nx:0.8151,y:178,nw:0.5165,r:5.3},2:{nx:1.1809,y:-40,nw:0.3,r:3.6},3:{nx:0.6155,y:-210,nw:0.6069,r:5.4},4:{nx:0.0953,y:146,nw:0.4971,r:6.7},5:{nx:-0.853,y:179,nw:0.4067,r:-6.1},6:{nx:-0.1236,y:-236,nw:0.3938,r:7.6},7:{nx:-0.3233,y:268,nw:0.4648,r:-6.2}}},
+1:{items:{0:{nx:0.6999,y:-244,nw:0.4657,r:6.3},1:{nx:-0.6889,y:-110,nw:0.505,r:3.9},2:{nx:-1.3841,y:-80,nw:0.3,r:-7.9},3:{nx:0.5386,y:149,nw:0.4525,r:-6.5},4:{nx:-1.0182,y:123,nw:0.728,r:-3.5},5:{nx:-0.2411,y:72,nw:0.3673,r:-9.8},6:{nx:-0.0113,y:-160,nw:0.4919,r:-3.7}}},
+2:{items:{0:{nx:-0.5914,y:157,nw:0.2799,r:-6.7},1:{nx:-0.008,y:-133,nw:0.1609,r:4.1},2:{nx:0.3426,y:-42,nw:0.3568,r:3},3:{nx:0.1646,y:255,nw:0.4058,r:3},4:{nx:1.3019,y:-209,nw:0.5318,r:7.9},5:{nx:-0.9264,y:241,nw:0.3778,r:0.6},6:{nx:-0.5438,y:-117,nw:0.3638,r:2},7:{nx:-0.9785,y:-149,nw:0.3638,r:7.5},8:{nx:-0.319,y:328,nw:0.3009,r:-6.7},9:{nx:0.6065,y:140,nw:0.2939,r:-4.1},10:{nx:1.4004,y:41,nw:0.2939,r:2.5},11:{nx:1.0084,y:26,nw:0.3918,r:-7.7},12:{nx:-0.1705,y:127,nw:0.3918,r:-9.2},13:{nx:0.576,y:-214,nw:0.4478,r:-9}}},
+3:{items:{0:{nx:-0.9402,y:-174,nw:0.3881,r:-3.6},1:{nx:0.4048,y:-182,nw:0.3,r:2.2},2:{nx:0.2014,y:-139,nw:0.1913,r:-1.6},3:{nx:0.0064,y:73,nw:0.3951,r:-1.3},4:{nx:-0.2413,y:-69,nw:0.4304,r:2.6},5:{nx:-0.4936,y:187,nw:0.4657,r:-7.6},6:{nx:-1.2063,y:240,nw:0.2822,r:-6.7},7:{nx:-0.8518,y:58,nw:0.3739,r:0.3},8:{nx:1.0015,y:178,nw:0.3528,r:-2.6},9:{nx:0.4592,y:130,nw:0.3528,r:-2},10:{nx:0.4256,y:268,nw:0.6562,r:9.4},11:{nx:-0.6573,y:-41,nw:0.2822,r:5},12:{nx:-1.4683,y:-160,nw:0.3669,r:-2.6},13:{nx:-1.1702,y:0,nw:0.3104,r:2.7},14:{nx:0.9246,y:-215,nw:0.4304,r:-8.5},15:{nx:-1.538,y:72,nw:0.2963,r:-2}}},
+4:{items:{0:{nx:-0.2107,y:225,nw:0.4641,r:7.7},1:{nx:1.0678,y:4,nw:0.3465,r:-30},2:{nx:0.4893,y:-18,nw:0.3774,r:-10},3:{nx:0.8066,y:183,nw:0.5878,r:3},4:{nx:0.2261,y:165,nw:0.4826,r:3.7},5:{nx:-0.5548,y:-134,nw:0.4517,r:-7.6},6:{nx:-0.6803,y:129,nw:0.6683,r:-4},7:{nx:-0.0052,y:-88,nw:0.3465,r:6.8}}},
+5:{items:{0:{nx:0.4027,y:272,nw:0.5909,r:-1.8},1:{nx:0.7425,y:-169,nw:0.4756,r:-7.7},2:{nx:-0.4735,y:221,nw:0.4036,r:5.3},3:{nx:-0.064,y:106,nw:0.5477,r:8.4},4:{nx:-0.403,y:-57,nw:0.49,r:6},5:{nx:-1.2252,y:192,nw:0.49,r:7.7},6:{nx:-0.7934,y:126,nw:0.263,r:7.1},7:{nx:-1.5143,y:34,nw:0.3747,r:-6.5},8:{nx:0.9584,y:199,nw:0.4684,r:-5.8},9:{nx:-1.0015,y:-67,nw:0.5261,r:-6.1}}},
+6:{items:{0:{nx:-0.8293,y:-164,nw:0.3888,r:-7},1:{nx:-0.4953,y:-157,nw:0.3754,r:-0.2},2:{nx:-0.2786,y:260,nw:0.4022,r:-8.4},3:{nx:-0.5327,y:104,nw:0.4425,r:-0.4},4:{nx:0.8701,y:-151,nw:0.4693,r:9.3},5:{nx:0.3988,y:-58,nw:0.5967,r:3.4},6:{nx:0.4884,y:159,nw:0.4022,r:-9.5},7:{nx:0.0103,y:83,nw:0.362,r:9.7},8:{nx:1.3272,y:12,nw:0.5229,r:9.5},9:{nx:0.9869,y:167,nw:0.3955,r:1.7},10:{nx:-0.0773,y:-129,nw:0.3419,r:-8.2},11:{nx:-0.9626,y:214,nw:0.4559,r:8.6}}},
+7:{items:{0:{nx:0.7085,y:-170,nw:0.4427,r:-8.2},1:{nx:0.4815,y:321,nw:0.4565,r:-5.6},2:{nx:-0.0427,y:323,nw:0.3182,r:-2.8},3:{nx:0.0151,y:96,nw:0.9545,r:-2.1},4:{nx:0.9247,y:196,nw:0.4565,r:-2.7},5:{nx:-1.3815,y:-20,nw:0.3251,r:-3.9},6:{nx:-1.193,y:211,nw:0.4565,r:4.7},7:{nx:-0.7097,y:221,nw:0.4219,r:-0.6},8:{nx:-0.4806,y:-117,nw:0.4427,r:3.4},9:{nx:-0.883,y:20,nw:0.4565,r:-5}}},
+8:{items:{0:{nx:0.1552,y:284,nw:0.4145,r:-7.7},1:{nx:1.2924,y:217,nw:0.4847,r:3.3},2:{nx:-1.0391,y:206,nw:0.4918,r:-7},3:{nx:-0.8882,y:-133,nw:0.562,r:-8},4:{nx:1.2303,y:-54,nw:0.4847,r:-9.3},5:{nx:-0.232,y:-190,nw:0.4918,r:-1},6:{nx:-0.2295,y:140,nw:0.4215,r:5},7:{nx:-0.6707,y:275,nw:0.5199,r:-8.9},8:{nx:0.6888,y:-178,nw:0.4637,r:-4.5},9:{nx:0.2116,y:8,nw:0.4707,r:6.7},10:{nx:0.7783,y:119,nw:0.5199,r:-1.5}}},
+9:{items:{0:{nx:-1.4682,y:-171,nw:0.464,r:-6},1:{nx:-0.5646,y:253,nw:0.2152,r:2.8},2:{nx:-0.5502,y:-127,nw:0.4148,r:-2.2},3:{nx:0.4803,y:190,nw:0.3797,r:-4},4:{nx:0.906,y:233,nw:0.45,r:8},5:{nx:0.0841,y:48,nw:0.3,r:-4.3},6:{nx:0.7654,y:-233,nw:0.5906,r:4.8},7:{nx:-1.3695,y:218,nw:0.1543,r:-5},8:{nx:0.0727,y:183,nw:0.3937,r:-6.8},9:{nx:-1.4935,y:62,nw:0.4007,r:-3.8},10:{nx:-0.3547,y:66,nw:0.464,r:-1},11:{nx:-0.0098,y:-115,nw:0.7031,r:-6.4},12:{nx:-1.0542,y:-133,nw:0.4078,r:5.1},13:{nx:-0.9873,y:108,nw:0.7242,r:-8.2}}},
+10:{items:{0:{nx:-1.0833,y:-243,nw:0.4729,r:-3},1:{nx:-0.6455,y:-416,nw:0.4228,r:-6},2:{nx:0.133,y:-199,nw:0.387,r:-2.8},3:{nx:-0.2332,y:-106,nw:0.3726,r:-3},4:{nx:-0.1962,y:-320,nw:0.3798,r:6.4},5:{nx:0.8624,y:-4,nw:0.3798,r:-7.9},6:{nx:-0.3992,y:165,nw:0.3583,r:-7.9},7:{nx:1.0046,y:-227,nw:0.5374,r:6.6},8:{nx:-1.011,y:-88,nw:0.1348,r:3.8},9:{nx:-0.6531,y:-136,nw:0.4156,r:-8.6},10:{nx:0.5028,y:82,nw:0.3798,r:8.4},11:{nx:-0.8617,y:148,nw:0.3583,r:-2},12:{nx:0.4204,y:-95,nw:0.3655,r:2.7},13:{nx:0.6275,y:-307,nw:0.3081,r:6},14:{nx:0.0849,y:93,nw:0.4944,r:8.4},15:{nx:1.5269,y:-160,nw:0.4228,r:-4.8},16:{nx:1.3824,y:43,nw:0.5016,r:8.3},17:{nx:0.957,y:181,nw:0.6091,r:-7.6}}},
+11:{items:{0:{nx:-0.6138,y:-200,nw:0.3986,r:-10},1:{nx:0.7317,y:184,nw:0.3643,r:-3.2},2:{nx:-1.4996,y:-156,nw:0.3436,r:4.7},3:{nx:-0.689,y:97,nw:0.378,r:-7.2},4:{nx:-0.1773,y:-241,nw:0.4192,r:-3.8},5:{nx:-0.999,y:-102,nw:0.4536,r:-7.3},7:{nx:0.807,y:-271,nw:0.3574,r:6.3},8:{nx:0.06,y:-67,nw:0.3643,r:-9.2},9:{nx:-0.2479,y:74,nw:0.4055,r:-9.3},10:{nx:-1.298,y:111,nw:0.4742,r:2.6},11:{nx:-1.0967,y:-261,nw:0.3849,r:-4.6},12:{nx:-0.4409,y:-420,nw:0.3849,r:-9.7},14:{nx:0.3707,y:-302,nw:0.4192,r:5.9},15:{nx:0.6224,y:-127,nw:0.6117,r:8.8},16:{nx:0.2243,y:150,nw:0.3711,r:5.4}}}
+};
+const DEFAULT_LAYOUT_UNUSED = {
+ 0: {items: {0:{nx:0.326,y:-33,nw:0.4391,r:-0.3},1:{nx:0.9959,y:150,nw:0.3,r:5.3},2:{nx:1.2681,y:7,nw:0.3,r:3.6},3:{nx:0.7866,y:-21,nw:0.4543,r:5.4},4:{nx:-0.05,y:130,nw:0.3543,r:6.7},5:{nx:-0.9498,y:33,nw:0.3,r:-6.1},6:{nx:-0.5562,y:-31,nw:0.2913,r:7.6},7:{nx:-0.4976,y:156,nw:0.2978,r:-6.2}}},
+ 1: {items: {0:{nx:0.8606,y:-32,nw:0.3,r:6.3},1:{nx:-0.4561,y:-20,nw:0.3,r:3.9},2:{nx:-1.3972,y:-31,nw:0.3,r:-7.9},3:{nx:0.273,y:122,nw:0.3,r:-6.5},4:{nx:-0.9625,y:37,nw:0.5109,r:-3.5},5:{nx:0.0508,y:-107,nw:0.2239,r:-9.8},6:{nx:0.4707,y:-49,nw:0.2674,r:-3.7}}},
+ 2: {items: {0:{nx:-0.7698,y:2,nw:0.1326,r:-6.7},1:{nx:-0.3998,y:-22,nw:0.1609,r:4.1},2:{nx:0.8254,y:102,nw:0.2109,r:3},3:{nx:0.455,y:-8,nw:0.237,r:3},4:{nx:1.3544,y:-92,nw:0.3413,r:7.9},5:{nx:-1.0523,y:106,nw:0.2087,r:0.6},6:{nx:-0.5683,y:-100,nw:0.187,r:2},7:{nx:-1.038,y:-92,nw:0.2283,r:7.5},8:{nx:-0.6199,y:149,nw:0.2217,r:-6.7},9:{nx:-0.2571,y:144,nw:0.1913,r:-4.1},10:{nx:1.4809,y:110,nw:0.1826,r:2.5},11:{nx:1.1518,y:106,nw:0.2283,r:-7.7},12:{nx:0.0989,y:115,nw:0.2348,r:-9.2},13:{nx:0.8594,y:-69,nw:0.287,r:-9}}},
+ 3: {items: {0:{nx:-1.0637,y:-116,nw:0.3,r:-3.6},1:{nx:0.4612,y:-80,nw:0.3,r:2.2},2:{nx:0.1908,y:-84,nw:0.1913,r:-1.6},3:{nx:0.1687,y:103,nw:0.2478,r:-1.3},4:{nx:-0.2201,y:13,nw:0.3,r:2.6},5:{nx:-0.5924,y:47,nw:0.2674,r:-7.6},6:{nx:-1.0899,y:111,nw:0.1739,r:-6.7},7:{nx:-0.8518,y:58,nw:0.2022,r:0.3},8:{nx:1.0509,y:10,nw:0.2152,r:-2.6},9:{nx:0.7308,y:21,nw:0.2043,r:-2},10:{nx:0.6514,y:132,nw:0.5043,r:9.4},11:{nx:-0.7737,y:-76,nw:0.1435,r:5},12:{nx:-1.493,y:-46,nw:0.174,r:-2.6},13:{nx:-1.276,y:42,nw:0.174,r:2.7},14:{nx:1.0375,y:-136,nw:0.1848,r:-8.5},15:{nx:-1.5062,y:108,nw:0.174,r:-2}}},
+ 4: {items: {0:{nx:-0.5572,y:104,nw:0.3,r:7.7},1:{nx:1.2472,y:-53,nw:0.1978,r:-30},2:{nx:0.5728,y:-9,nw:0.2565,r:-10},3:{nx:0.9829,y:34,nw:0.337,r:3},4:{nx:-0.0554,y:112,nw:0.3,r:3.7},5:{nx:-0.7961,y:-86,nw:0.3152,r:-7.6},6:{nx:-0.8845,y:44,nw:0.3652,r:-4},7:{nx:-0.3548,y:-77,nw:0.2043,r:6.8}}},
+ 5: {items: {0:{nx:0.7234,y:201,nw:0.3,r:-1.8},1:{nx:0.5011,y:-11,nw:0.2696,r:-7.7},2:{nx:-0.0447,y:128,nw:0.2522,r:5.3},3:{nx:0.3468,y:131,nw:0.3,r:8.4},4:{nx:-0.4715,y:-1,nw:0.2348,r:6},5:{nx:-1.1567,y:163,nw:0.2022,r:7.7},6:{nx:-0.8438,y:79,nw:0.263,r:7.1},7:{nx:-1.5143,y:34,nw:0.2326,r:-6.5},8:{nx:1.0593,y:107,nw:0.2413,r:-5.8},9:{nx:-1.1673,y:-22,nw:0.3,r:-6.1}}},
+ 6: {items: {0:{nx:-0.8662,y:-67,nw:0.2043,r:-7},1:{nx:-0.6294,y:-112,nw:0.1478,r:-0.2},2:{nx:-0.2752,y:154,nw:0.2587,r:-8.4},3:{nx:-0.6199,y:89,nw:0.3522,r:-0.4},4:{nx:1.0109,y:-76,nw:0.3,r:9.3},5:{nx:0.496,y:-40,nw:0.3391,r:3.4},6:{nx:0.8236,y:42,nw:0.1848,r:-9.5},7:{nx:0.2483,y:100,nw:0.2348,r:9.7},8:{nx:1.3909,y:25,nw:0.3,r:9.5},9:{nx:1.0875,y:101,nw:0.1739,r:1.7},10:{nx:-0.3957,y:-23,nw:0.2283,r:-8.2},11:{nx:-0.9693,y:89,nw:0.2087,r:8.6}}},
+ 7: {items: {0:{nx:0.5633,y:9,nw:0.2109,r:-8.2},1:{nx:0.7547,y:185,nw:0.3,r:-5.6},2:{nx:0.3861,y:182,nw:0.1761,r:-2.8},3:{nx:0.0116,y:145,nw:0.4065,r:-2.1},4:{nx:1.0354,y:37,nw:0.3,r:-2.7},5:{nx:-1.4403,y:13,nw:0.1435,r:-3.9},6:{nx:-1.3486,y:179,nw:0.3,r:4.7},7:{nx:-0.9034,y:141,nw:0.3,r:-0.6},8:{nx:-0.6086,y:-31,nw:0.3,r:3.4},9:{nx:-1.0006,y:-20,nw:0.3304,r:-5}}},
+ 8: {items: {0:{nx:0.0287,y:146,nw:0.2261,r:-7.7},1:{nx:1.4294,y:42,nw:0.3,r:3.3},2:{nx:-1.0496,y:128,nw:0.2217,r:-7},3:{nx:-0.8952,y:-33,nw:0.3522,r:-8},4:{nx:1.1109,y:-90,nw:0.1891,r:-9.3},5:{nx:-0.376,y:-70,nw:0.2087,r:-1},6:{nx:-0.3454,y:85,nw:0.3,r:5},7:{nx:-0.6848,y:134,nw:0.1891,r:-8.9},8:{nx:0.752,y:-20,nw:0.3,r:-4.5},9:{nx:0.3345,y:24,nw:0.2413,r:6.7},10:{nx:1.0312,y:107,nw:0.287,r:-1.5}}},
+ 9: {items: {0:{nx:-1.4682,y:-171,nw:0.25,r:-6},1:{nx:-0.8564,y:205,nw:0.2152,r:2.8},2:{nx:-0.8174,y:-119,nw:0.2435,r:-2.2},3:{nx:0.6104,y:99,nw:0.2565,r:-4},4:{nx:1.0185,y:82,nw:0.2304,r:8},5:{nx:0.2528,y:134,nw:0.3,r:-4.3},6:{nx:0.7373,y:-143,nw:0.3478,r:4.8},7:{nx:-1.2043,y:175,nw:0.1543,r:-5},8:{nx:-0.1031,y:75,nw:0.2109,r:-6.8},9:{nx:-1.4724,y:27,nw:0.2717,r:-3.8},10:{nx:-0.5234,y:31,nw:0.2435,r:-1},11:{nx:0.2995,y:-68,nw:0.3478,r:-6.4},12:{nx:-1.1526,y:-132,nw:0.2109,r:5.1},13:{nx:-0.9557,y:49,nw:0.3826,r:-8.2}}},
+ 10: {items: {0:{nx:-1.0654,y:-156,nw:0.2217,r:-3},1:{nx:-0.7136,y:-189,nw:0.2283,r:-6},2:{nx:-0.0461,y:-103,nw:0.2435,r:-2.8},3:{nx:-0.3371,y:-102,nw:0.1717,r:-3},4:{nx:-0.4363,y:-190,nw:0.2022,r:6.4},5:{nx:1.1956,y:-3,nw:0.2109,r:-7.9},6:{nx:-0.4171,y:16,nw:0.1783,r:-7.9},7:{nx:1.13,y:-153,nw:0.2435,r:6.6},8:{nx:-0.9465,y:-13,nw:0.1348,r:3.8},9:{nx:-0.6603,y:-24,nw:0.1609,r:-8.6},10:{nx:0.7715,y:-26,nw:0.1435,r:8.4},11:{nx:-0.7721,y:102,nw:0.2587,r:-2},12:{nx:0.553,y:13,nw:0.1935,r:2.7},13:{nx:0.8855,y:-177,nw:0.1435,r:6},14:{nx:0.2605,y:-52,nw:0.2652,r:8.4},15:{nx:1.4696,y:-141,nw:0.2457,r:-4.8},16:{nx:1.4684,y:9,nw:0.3,r:8.3},17:{nx:0.9391,y:46,nw:0.363,r:-7.6}}},
+ 11: {items: {0:{nx:-0.8406,y:-226,nw:0.2109,r:-6},1:{nx:0.7695,y:62,nw:0.2457,r:-3.2},2:{nx:-1.479,y:-154,nw:0.2348,r:4.7},3:{nx:-0.6787,y:-43,nw:0.1696,r:-7.2},4:{nx:0.0839,y:-173,nw:0.3,r:-3.8},5:{nx:-0.9646,y:-12,nw:0.263,r:-7.3},7:{nx:0.972,y:-230,nw:0.2239,r:6.3},8:{nx:0.4208,y:-86,nw:0.2174,r:-9.2},9:{nx:-0.3407,y:-22,nw:0.3,r:-9.3},10:{nx:-1.3564,y:38,nw:0.3,r:2.6},11:{nx:-1.1586,y:-159,nw:0.3,r:-4.6},12:{nx:-0.922,y:-457,nw:0.2109,r:-9.7},14:{nx:0.5768,y:-223,nw:0.2413,r:5.9},15:{nx:0.8664,y:-102,nw:0.3674,r:8.8},16:{nx:0.4442,y:81,nw:0.2239,r:5.4}}}
+};
+const DEFAULT_LAYOUT_OLD = {
+ 0: {items: {
+  0: {nx: 0.326, y: -33, nw: 0.4391, r: -0.3},
+  1: {nx: 0.9959, y: 150, nw: 0.3, r: 5.3},
+  2: {nx: 1.2681, y: 7, nw: 0.3, r: 3.6},
+  3: {nx: 0.7866, y: -21, nw: 0.4543, r: 5.4},
+  4: {nx: -0.05, y: 130, nw: 0.3543, r: 6.7},
+  5: {nx: -0.9498, y: 33, nw: 0.3, r: -6.1},
+  6: {nx: -0.5562, y: -31, nw: 0.2913, r: 7.6},
+  7: {nx: -0.4976, y: 156, nw: 0.2978, r: -6.2}
+ }},
+ 1: {items: {
+  0: {nx: 0.8606, y: -32, nw: 0.3, r: 6.3},
+  1: {nx: -0.4561, y: -20, nw: 0.3, r: 3.9},
+  2: {nx: -1.3972, y: -31, nw: 0.3, r: -7.9},
+  3: {nx: 0.273, y: 122, nw: 0.3, r: -6.5},
+  4: {nx: -0.9625, y: 37, nw: 0.5109, r: -3.5},
+  5: {nx: 0.0508, y: -107, nw: 0.2239, r: -9.8},
+  6: {nx: 0.4707, y: -49, nw: 0.2674, r: -3.7}
+ }},
+ 2: {items: {
+  0: {nx: -0.7698, y: 2, nw: 0.1326, r: -6.7},
+  1: {nx: -0.3998, y: -22, nw: 0.1609, r: 4.1},
+  2: {nx: 0.8254, y: 102, nw: 0.2109, r: 3},
+  3: {nx: 0.455, y: -8, nw: 0.237, r: 3},
+  4: {nx: 1.3544, y: -92, nw: 0.3413, r: 7.9},
+  5: {nx: -1.0523, y: 106, nw: 0.2087, r: 0.6},
+  6: {nx: -0.5683, y: -100, nw: 0.187, r: 2},
+  7: {nx: -1.038, y: -92, nw: 0.2283, r: 7.5},
+  8: {nx: -0.6199, y: 149, nw: 0.2217, r: -6.7},
+  9: {nx: -0.2571, y: 144, nw: 0.1913, r: -4.1},
+  10: {nx: 1.4809, y: 110, nw: 0.1826, r: 2.5},
+  11: {nx: 1.1518, y: 106, nw: 0.2283, r: -7.7},
+  12: {nx: 0.0989, y: 115, nw: 0.2348, r: -9.2},
+  13: {nx: 0.8594, y: -69, nw: 0.287, r: -9}
+ }},
+ 3: {items: {
+  0: {nx: -1.0637, y: -116, nw: 0.3, r: -3.6},
+  1: {nx: 0.4612, y: -80, nw: 0.3, r: 2.2},
+  2: {nx: 0.1908, y: -84, nw: 0.1913, r: -1.6},
+  3: {nx: 0.1687, y: 103, nw: 0.2478, r: -1.3},
+  4: {nx: -0.2201, y: 13, nw: 0.3, r: 2.6},
+  5: {nx: -0.5924, y: 47, nw: 0.2674, r: -7.6},
+  6: {nx: -1.0899, y: 111, nw: 0.1739, r: -6.7},
+  7: {nx: -0.8518, y: 58, nw: 0.2022, r: 0.3},
+  8: {nx: 1.0509, y: 10, nw: 0.2152, r: -2.6},
+  9: {nx: 0.7308, y: 21, nw: 0.2043, r: -2},
+  10: {nx: 0.6514, y: 132, nw: 0.5043, r: 9.4},
+  11: {nx: -0.7737, y: -76, nw: 0.1435, r: 5},
+  12: {nx: -1.493, y: -46, nw: 0.174, r: -2.6},
+  13: {nx: -1.276, y: 42, nw: 0.174, r: 2.7},
+  14: {nx: 1.0375, y: -136, nw: 0.1848, r: -8.5},
+  15: {nx: -1.5062, y: 108, nw: 0.174, r: -2}
+ }},
+ 4: {items: {
+  0: {nx: -0.5572, y: 104, nw: 0.3, r: 7.7},
+  1: {nx: 1.2472, y: -53, nw: 0.1978, r: -30},
+  2: {nx: 0.5728, y: -9, nw: 0.2565, r: -10},
+  3: {nx: 0.9829, y: 34, nw: 0.337, r: 3},
+  4: {nx: -0.0554, y: 112, nw: 0.3, r: 3.7},
+  5: {nx: -0.7961, y: -86, nw: 0.3152, r: -7.6},
+  6: {nx: -0.8845, y: 44, nw: 0.3652, r: -4},
+  7: {nx: -0.3548, y: -77, nw: 0.2043, r: 6.8}
+ }},
+ 5: {items: {
+  0: {nx: 0.7234, y: 201, nw: 0.3, r: -1.8},
+  1: {nx: 0.5011, y: -11, nw: 0.2696, r: -7.7},
+  2: {nx: -0.0447, y: 128, nw: 0.2522, r: 5.3},
+  3: {nx: 0.3468, y: 131, nw: 0.3, r: 8.4},
+  4: {nx: -0.4715, y: -1, nw: 0.2348, r: 6},
+  5: {nx: -1.1567, y: 163, nw: 0.2022, r: 7.7},
+  6: {nx: -0.8438, y: 79, nw: 0.263, r: 7.1},
+  7: {nx: -1.5143, y: 34, nw: 0.2326, r: -6.5},
+  8: {nx: 1.0593, y: 107, nw: 0.2413, r: -5.8},
+  9: {nx: -1.1673, y: -22, nw: 0.3, r: -6.1}
+ }},
+ 6: {items: {
+  0: {nx: -0.8662, y: -67, nw: 0.2043, r: -7},
+  1: {nx: -0.6294, y: -112, nw: 0.1478, r: -0.2},
+  2: {nx: -0.2752, y: 154, nw: 0.2587, r: -8.4},
+  3: {nx: -0.6199, y: 89, nw: 0.3522, r: -0.4},
+  4: {nx: 1.0109, y: -76, nw: 0.3, r: 9.3},
+  5: {nx: 0.496, y: -40, nw: 0.3391, r: 3.4},
+  6: {nx: 0.8236, y: 42, nw: 0.1848, r: -9.5},
+  7: {nx: 0.2483, y: 100, nw: 0.2348, r: 9.7},
+  8: {nx: 1.3909, y: 25, nw: 0.3, r: 9.5},
+  9: {nx: 1.0875, y: 101, nw: 0.1739, r: 1.7},
+  10: {nx: -0.3957, y: -23, nw: 0.2283, r: -8.2},
+  11: {nx: -0.9693, y: 89, nw: 0.2087, r: 8.6}
+ }},
+ 7: {items: {
+  0: {nx: 0.5633, y: 9, nw: 0.2109, r: -8.2},
+  1: {nx: 0.7547, y: 185, nw: 0.3, r: -5.6},
+  2: {nx: 0.3861, y: 182, nw: 0.1761, r: -2.8},
+  3: {nx: 0.0116, y: 145, nw: 0.4065, r: -2.1},
+  4: {nx: 1.0354, y: 37, nw: 0.3, r: -2.7},
+  5: {nx: -1.4403, y: 13, nw: 0.1435, r: -3.9},
+  6: {nx: -1.3486, y: 179, nw: 0.3, r: 4.7},
+  7: {nx: -0.9034, y: 141, nw: 0.3, r: -0.6},
+  8: {nx: -0.6086, y: -31, nw: 0.3, r: 3.4},
+  9: {nx: -1.0006, y: -20, nw: 0.3304, r: -5}
+ }},
+ 9: {items: {
+  0: {nx: -1.4682, y: -171, nw: 0.25, r: -6},
+  1: {nx: -0.8564, y: 205, nw: 0.2152, r: 2.8},
+  2: {nx: -0.8174, y: -119, nw: 0.2435, r: -2.2},
+  3: {nx: 0.6104, y: 99, nw: 0.2565, r: -4},
+  4: {nx: 1.0185, y: 82, nw: 0.2304, r: 8},
+  5: {nx: 0.2528, y: 134, nw: 0.3, r: -4.3},
+  6: {nx: 0.7373, y: -143, nw: 0.3478, r: 4.8},
+  7: {nx: -1.2043, y: 175, nw: 0.1543, r: -5},
+  8: {nx: -0.1031, y: 75, nw: 0.2109, r: -6.8},
+  9: {nx: -1.4724, y: 27, nw: 0.2717, r: -3.8},
+  10: {nx: -0.5234, y: 31, nw: 0.2435, r: -1},
+  11: {nx: 0.2995, y: -68, nw: 0.3478, r: -6.4},
+  12: {nx: -1.1526, y: -132, nw: 0.2109, r: 5.1},
+  13: {nx: -0.9557, y: 49, nw: 0.3826, r: -8.2}
+ }}
+};
+
+const SMALL_IMG={"01943a750178f1debd6981dcfe43db58":"6106b56751291a345da04df6526cf18a","058890c129b439e5be9f151c79bf0872":"677f8eae47f9cb05f1933ac605888b09","06d179247ee1b1a82211fcfc8c27a4db":"ae1b3d908694ee7e833e89ebb1539f29","07122a23577a0a1f2b88f1158ae128a2":"dc3f4f6ef6c97d1352b530719eaa1673","0b7a018806105126cd5bc0cd6b8bd13d":"bc76b0cb2e65ca21b5ee0ac7294e51d4","0d6d9982bd8aab36e76d6d019499d11f":"521ffe2246043d4cb1e3bb6b2d983e99","0daed26e26d3ca855a08c41121a927c4":"d48afd7faa76d0dde6c01296226cbc31","0dce234c875d19c9d727a7fd9b7056bc":"458c93bd23de4ff0438e353ebf7e932a","0f8d3bec6e096f2c5a17a138bd44619d":"234ce18f51ad2c3b88dfc40f94ca90a2","118fb7f2de6fab73821e1ae4b42a6c15":"b6b05fdf7f115600b4959bf657e298fd","136c16c71703d194b3b9ca89e4ad2971":"f82691af8fc2ba8ffec76bc3fb7114c6","1459b2aae2eca5f176844f0297ce3b1c":"1308afe364062add46830fc896025aa0","1cbeefaf8b93abe0dde49a437212866a":"ce4f9ada53a3fe13ce81fd938f62fb74","1de51a6c52647e10eaf97ff2c7835085":"5f1e94ba553c7098cb1c1be1f04c8c59","1e207ccd74e72b3d29cb8a804082e2d3":"3c5dc62331e7a61fc8a90cde993e0bec","233fadf7ed7b0eb993d2002d665b4666":"8ec4503c9ac4c20ed1226970cd91533f","240e03e5cf4b7c36e6e44cbc90ad04d7":"05d620fcd6286b4b3c8660e37e143620","2426fd6699d52332ef15e46744980a79":"615b07bb6568d18d1046d2cf2fa31bfa","260551654c12cea2e1247bb7d5fb46f8":"7aea3c3e7b3bc07b4ec8e2be96a25724","2ae3a94eb87da0d0c96867518109d8f6":"9a03c5866e6ceb7022e8de43838d3df2","2b1eef562b0535586e069bc406144308":"2f1029765844ce4560720e45549747b8","2bb6db44b794af56cdca331efa2f61f2":"2a0a9cdec4acf83026bae05aabb4f38f","2d1fd3d59ae3fddfccc99056fa1341ee":"d7ac5387032f73b323540edf4745367a","2d45ccc0689610795240e2a2e57852d2":"841b24c52ae529890c94ce11f203d207","2df09adc2decfb4d08f878e44a7c2ba9":"325628a876305d4008dd913812e0c2d8","31b249efa14aed27cd9fd9fc0de8e50f":"09c31750f3e93c71b4ff28fec672ee3c","3316d4836c6111136cbf26ccf225242e":"a1e009ec45957669bb41518d099c4219","340ed6e9adce8373fd784ef483200174":"783bd20c25cf1b6e4d65e2b27b366f91","35acda64b5fbac64a5222569b703c488":"886c9b873686ac55a2a77c80ee2d06a1","396c9d5b67ea97f447df2aae898d69de":"6e6ff122f3e16ce1431816337d51fba4","3cd579cf6476afd943f0285de4ff3e95":"c6e37c1cbeda4ef2c508a5e08553d36d","3d5da77e88e38e381e9392ea7da9e82d":"32c4fbc2ac5bf29d8151c10bb928609e","407fb07652725d77c7a60f8e673aadd9":"3992aa4b52895ba783b02f3707537897","411e9d42f27de7ff62b4bcddb434d69e":"c03aad95d4a9e0dd04826123d33573ea","4236e28f0348dca45b33cc3c34be9cff":"4612b844779b65d0760ed780e8987c08","4297bd8c25f2a7325f3f4f9fcc16742f":"58c1168c558f722fb6bd74dfa817f4e1","4306c12dfdd3a8aa7899cc5359366f02":"5cf2ffdf821b852d8c2d6c9dc592e50c","43b176f010779ad6b1d9e9a44c808fe5":"902ee26390659fab6a9e0e0f564f2d15","446235daa3b5a9a1c3c44102168c641d":"d94f4fd68286e20317422aeb3899bd85","451d8f9364737811cab260e2d8f7cb04":"b2b18cddd8f39b7c55aca7c80c97627b","4a85717c8487ef2cf736178d762d9f1f":"37fa9634b6b738a6ddcf8383ef5d626e","4ce204d7663b3b1cf94d2a5c1fdf5a55":"1ee0913623fef2008b8248efac23dd2a","4d7af312f81d7af10a9c46a1154c6a39":"19705a51c8b7471d95b0ecfbcbdac7f5","4db5c1793b2a0f4c87a79d9bc2732990":"d9b800125d77c745681adf872b7c199b","4fae8a25417fa654dd05c9f951578a09":"004913a8a05eb1c1a0d7b8ecf96304d9","51aa1e00f10f29ea40415952f0ea11fb":"3019098817628ce4229ea6ffbe6743d5","523fdfdb339a1f5a759a3aa1c25a28b9":"61f7c3c1b474dee7f01f37aad4d6f9a2","571a8419d2afe20898480fe8ea41a5f8":"77de3a9da8d1ee00299d33d1978d9801","577b201c024ba690e2604ed7d42ca24d":"d94c3a42d24f2c88b53263024bc716f9","5781113966281a726f79ae0fe42dad4c":"148da9b831cc4b1098e176e840e84213","57a1f6a9176a48c84ed78f1a6e9f6b32":"7397d16d08d71c136cc54546b6852f89","5a9ead9ff96a332d89f8cf4e0e14b370":"dc7df0a97a558f12eeaf01073020f4e6","5a9f5540c112e00560546502c19dce65":"8aa51ae1f0911aafb4ae7d886c49a217","5babb70214298837629bb2d61e33388a":"4d6f635f055888aeebf12bf3a7f1e147","61dba5f3a5def23e992936983859500e":"82b1edd3a5ee60d1d8fa8b3f4fff36c5","623e930acc24f38ed818efa0a0a5a5b7":"2ec8230d1ba91883a4379cee08256985","6618c844c9c7e6347177a59600e49720":"b5766f8049b611f2c4a4d985892ae6bd","66339e318aa2c72c09d50fcf8ca3b5f2":"0f2e9bf50f712377065f2b4c033fb2a6","672aa5fadbb45caf99c567e80f3d33a0":"0d02cb5297580420858b30e8c2c2bae2","68b9fee60699633433ae71127f84c27d":"3240b6f37d95617552d0c08a61f5d743","69f8c5d9b7489f0d4b09fb2db63e91ee":"06722a0000d3de645fe00f7e02421fec","6aecb5c8549a20bd3c384ff0a2e04b0c":"f5615e4c66ce0594623d5c602a46c506","6bdd397baaa6ca861a0c0c631f379a5d":"2f82436bab915dd8b990ac815dc3c97a","6c719b3ae30c70e21b38fd742c08dbf2":"c2fce8337b09ff64d84e6b0fe78ccd7c","6dd7da0891ea96ce2277ea5c720c5ae2":"682e5819bd8dc35e65d89e4fdef069e0","6f7557dfb3b9349d38a760e48cdf768d":"e49bc6a4d4f1b1eef48bc26c886dce0c","712d2c682bea5b45213349e0adf82942":"ce26d02718a6ffccd850fc8b66d6cbe2","71c09b76d2128881542f28a6c0928e23":"bd51f68ad60a73988346bd48f0889408","73145d3af63d4a150b26fa995c5d0961":"812bb6336833c86af56cbdf9052097d2","751a77e0db94027bc0ae5055de2c5f68":"9718bf6c1b201baf9c034ded41d93904","75d2e78e3df4f41c5a873c40f8afec8a":"d6ae25ae88e651df392c27414f189c4c","7664e0fbf3419e1dfb9a53a52e9d116a":"50e4a56186a2ba41848391adf259ee35","776141e0725f0b5a93ec8145669d53a2":"6c30ff69a626bd49036afa5a21a1c79e","779489eda8d9505056802c467c3672cf":"fe3b24e6fb4303e60e93cfce5e8e3f2b","77ec115064263d7a44780d31a4069b67":"8b9f7a4dd04db7a3d3a1bafa3f7baf88","7fbbeb08ea9ead447a3562805059c870":"0e2317ce2d73c88835b50876cc0ef33a","80fd24d0c7a52566a04c5473176e2e57":"f30bfd91df8b0fc2ebc6bf4c45c5f376","81de5b77acfe45889cf4432ca2e7e9ac":"e56c3852cfaa18ddfcc186b722b98f6e","84358133129f0326db36a2b257cb3d59":"c0da4082081b4ff5b0c638b52abe93ad","84672e9de0cfbe724909ccb854bf2e82":"ce07a6f80a12a90e8d406add91d41329","86f91622a478259c7f38f65aff1cbe83":"51a66057b3b267593243268b99e03966","879a5469cdbd646d9ee8a1c420222dc1":"22b9c3aa6e3d8d12996c69244cbdf645","8a71663448a98c69da37444957021652":"6d105779c29c6f295bb7da691b67b67d","8bf5ba143a526c2f4486680378f4234f":"d8b057b05e8c17c70dd008b169523a00","8ca70a52dd5e42003f0d77bb9ea2f4d9":"4d99362f43d54aeac38d0b06fa9972d0","8cd90814ae6b8e051227f765af4fcc9d":"e1f9a2a7689ece88a165d5ec46775437","8ce3e3d4e2d6252fd0440a1093f03776":"2a48238ed08bc2c96d44c1eb3ef4770b","8d6b45aa97939e170caf383241145052":"7f13e349f7b9bf2245e68b4b14d07e8f","8e348c83bf1715f4bb34e353502813d4":"885a544f5cca8f6e5866c5c330390962","8f723709bc49d930c4f439bf1f32488a":"a3b8a4edcaa8c78fdc18d2f72152ee8b","8fac6a15f08a94d943ec5cebef2fd468":"ed3c2f8dceb9ebcf4cd1dd883d00e31b","90bfdc0882c41ff58eb0fd20c071b6de":"4ac340a7e03de09e63c271223ddfa554","914783a4838ce9820240e7cbe305f9a9":"e0efc2a17d1cc9b69c4ee792502d1a52","91c8e1418e9a1d66ac4180807717b6e7":"e717628f9ee7a51333e0a9cc6d549084","9265319bb4983e4c5b6745190aebb3cd":"2c462c832bd087a0fd39a5003093520d","932ab78d6554538998a0bdb9a11ef1fb":"98823341c3292c2a4282d433479e66d1","9385d1b2e2e6e48433b7ca7ccc9ebfba":"ed64a6e76675e015c9d7d26d583d6cd8","93ef830e9e299452f3ec2d770740495c":"d8f395ab00725f5557fd6d9741462215","94b7988c6cedebb298adc18112a3772d":"00b1a6fca64ebb1fe2ab9f3884c37d41","96eb3bca6a575b8f491e68e60de95feb":"49eb6088f59a81f4cdd9f0ea329c1496","9921b91f0cb873d7693012f91496f6f5":"a262bfc6338c8de7aaf8f2b511d2fe99","99dcac4a43475644794a8b3d8e975e44":"64fb97cfc8780d237aab0a212b0aa0f5","9b6e6801076901b4501ba04f305ac3f1":"9d81998911f8ff88d95256c487c095c0","9c73b430fbabfcae2d0f2cbd67729a5b":"2aa1642c91f67bf3bc2cef70cd2e46a4","9f0f685cbd65bc7f551cf6d4c3a42e6a":"9a80a9aa5dadfed773bb33fcb19dd43a","a1bcf1f6f2aac58732256a248f108892":"3e9f9fcfc30f7294989c22ea51e8e70b","a969db71e7599bc5fcadaee3c23818c8":"59817aad4e43486a4539bf0deec068a9","ad5a0d9595e6aff5ed98720b038674a2":"636bf8cf702fa6f9588d69639641e9a2","af55639c8554975e76d0d50a3edcb2d8":"e7f4651f55ecc0a4bfbba362f4fecee5","afcde897e6d610cd0257dfe0dd9d06a6":"9076153368e1489343d16792ebc245e1","b0c7cb99b637fd6657b1973d15f79c99":"c0ab492bb6856527f347b531cae6f2a8","b24a3972e074fe2f0767f7025243815e":"58b593dae6d9bdbc3529c1a9255eb5b8","b2eaa13bd5816d2e03006670d710a9fa":"9f1d801340d4e66e18babfe7b32fe942","b5cb574f9d6d385433d3370de0384f68":"63bc2b8c9afa28ec85a61e4043cc2ab3","b5e303822bc963ec432c843bf8fe87d9":"cbabbe82e568c63b5c6bc36f2daa79e5","b956038895d7e24ee852be4394d0a48e":"f886cadba6d2f7e29b5d42a802176818","bcfee3955566abc22f67536c6ee837d7":"7c87af479aa0d7ae6471efe5d75d117d","bf56b8cc8b478312d392075f500404e8":"6aaf0dd9a11f8376de66ba892c686969","c1d0ff7a9295e0d783a4635289650b1c":"ef878871a422e41339127bb20be71003","c1f6ec192f0c4b7f6dab6c30d18770dd":"f358d4173011aa42bdfca0a15ae7e61e","c3e152e1c5d1e92654ced3bec5928a4f":"2c5ef555b219dfc01656c5a28cfbe9c2","c6a0b45906755e92aadeb5d07b4e2b31":"2df281fb9bf3f8d0e4e560935d3cec1e","cdd1c10feb0d8a78327325ec430da29c":"ba4d18c37ad792b4a0e9b7223bc35c22","d09da5feca7b848ec5bd403b25949e03":"6dc2cd6c99ecad4c42fe0fdaf307c69e","d0a47d15f1b7f990bc040725464f4fbe":"b6adf049ebecd5a502d5c22fb10517c6","d0e1fe9eff090291e94ceffcf42b4a26":"9105263277c076db40332065ba075485","d259b16f227dcbe466a90d975708824e":"bb6160bc015fe8fd627c58544cc990c2","d2cb2d5c888ab38db82df814bfa4993e":"835a709f51eb746b39c1879376370083","d4d32fed9f5a67892e1922a193d964f0":"45f065f00c0e72fbeca8f4e829212468","d4d62a90616eb1d579044e9c780012b8":"f5f279571a6d6c8622dc0aa35099df94","d62594edb500be3abcc4915a2287a684":"b07ad679daa71a087a3951840f8b2fb7","d718325eff5f19398ed095b15e80fbc5":"2225b28cc5e97b5ea866c0abb4a542ba","da50132370832d85b9da50b7c55de2f8":"04601a8d2aa3d56594e732b8af5474e3","dbc6c94c7412762f95f0698cc2280272":"f2147056d9547835fe8e6c6f95d2790c","dcfe5efd235a7af37aa0824d62576bbf":"e56dc93fee95f5bb854101de4980b805","de119b0c8ea5546ad61cd72bd3918f47":"add0f32f36600fa374f203d7ad25d982","de3edba0bb4278c6361f3f365e72c41d":"558134c208a539b5c218d7e11f0d9644","de641ba02f55b1dd23d385d53636bddd":"af4446bf198dc31a7ce8de23f4840ae7","e258e93cfb17f6a4e1777ff98568c482":"5c9c8028876ad5becb1a5d33cc9115ba","e2fa34fef54c1aafa32ddfc47209d5f2":"1d2105cc1e5f561f6706d7bb3168bec1","e3399eb4de6201f90001ecc7251d235a":"dd3099f67252c0241c0668f633531693","e6a0235053dc6341541b2f0b4d13c671":"0477b6992448c96e176a35446fef0841","ed49932ebb4a60613df58e3533126ddb":"aff2cac8bb6d369c99ab372d265b69d3","eec4700407ad95154dc41a095d63424c":"a167c484bd58dd89513d58f2fe7c59cb","eece469b313cbd17ecdcb019d113dc1c":"83e29e943222b741300cea3c9d74c5b4","eee7bd9e539a579bb3bc34546638f8f4":"c518738144bb4a9b6f6c03156c7cae87","ef754aee56b35ef0a4243c87126ea255":"801ef4ad3d5835dac68574adf01d6d1d","efda9e5f8e868299a85ebb8bee8c3be1":"cf891759f5890af86ecf160f4dd93068","f1853cb18525e474a40e025e66c3a5c2":"b55b605fd313d74c9bdb8b90ca055d7a","f2398b3f356ed67cdf29ca287205daae":"696651a335cecfea7a118b4566e63ac6","f29f1a8d765e4c560f26d76f9ad4acc2":"ed9ef5c315e5de89876cc25d72cd398a","f2d2da20f0330491c66dcf5da4af0dcd":"6b6a21f6f1050361810d36b0324d58ba","f4944541766a9f5bb2457f51ea554741":"596c0aeb19277fa07aa76130313547b9","f6bdddc49007382649e1c29df4331054":"98ba941375f5478e448e2303f075a80a","fbe3d1261a4e6914c9a3b68c848d9b59":"a680704f15b2f9f450ced13c9211f015","feed6ebc4184350764afa6866a022610":"a15d3bfaede1d42ca6ce7f971f160ef1"};
+const srcOf=s=>s;
+const TAPE_COLORS=['#ff9ecb','#9fd8f5','#ffe27a','#a8e6b5','#c7b6f2'];
+const COLORS_PH=['#f7c6d0','#bfe3f5','#fbe7a1','#c9efd0','#d9ccf5'];
+const MONTH_COLORS=['#ff5a8a','#ff9a4d','#ffd84d','#b7f07d','#6fe0b0','#7fc4ff','#4a7bd8','#b28bff','#ff7ad9','#ffe066','#8fe3d4','#d9c2ff'];
+const GAP=150, TOP=150;
+const LAYOUT_KEY='winnie-layout-v3';
+const tl=document.getElementById('tl');
+let nodes=[], bursts=[], openIdx=-1, TLW=0, NODE_X=[], NODE_Y=[];
+let LAYOUT=loadLayout(), edit=false, selected=null;
+
+function loadLayout(){
+  try{
+    const s=localStorage.getItem(LAYOUT_KEY);
+    if(s) return JSON.parse(s);
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT_LAYOUT));
+}
+function persist(){ try{ localStorage.setItem(LAYOUT_KEY, JSON.stringify(LAYOUT)); }catch(e){} }
+
+function rnd(a,b){return a+Math.random()*(b-a)}
+
+// 撕碎的白紙邊緣（占位卡片用）
+function tornPolygon(){
+  const n=12, j=()=>rnd(0,3.2), pts=[];
+  for(let i=0;i<=n;i++) pts.push(`${(i/n*100).toFixed(1)}% ${j().toFixed(1)}%`);
+  for(let i=0;i<=n;i++) pts.push(`${(100-j()).toFixed(1)}% ${(i/n*100).toFixed(1)}%`);
+  for(let i=0;i<=n;i++) pts.push(`${(100-i/n*100).toFixed(1)}% ${(100-j()).toFixed(1)}%`);
+  for(let i=0;i<=n;i++) pts.push(`${j().toFixed(1)}% ${(100-i/n*100).toFixed(1)}%`);
+  return `polygon(${pts.join(',')})`;
+}
+
+function build(){
+  const w=tl.clientWidth, cx=w/2;
+  TLW=w;
+  const off=Math.min(w*0.24,100);
+  const xs=MONTHS.map((_,i)=> i%2===0 ? cx-off : cx+off);
+  NODE_X=xs; NODE_Y=[];
+  const H=TOP+GAP*(MONTHS.length-1)+110;
+  tl.style.height=H+'px';
+  tl.innerHTML='';
+
+  // 心電圖式折線
+  const PAT=[[0,0],[0.3,0],[0.36,-14],[0.5,10],[0.62,0],[1,0]];
+  let d='';
+  for(let i=0;i<MONTHS.length-1;i++){
+    const y0=TOP+i*GAP;
+    PAT.forEach(([t,ox],k)=>{
+      const x=xs[i]+(xs[i+1]-xs[i])*t+ox;
+      const y=y0+t*GAP;
+      d+=(i===0&&k===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+    });
+  }
+  tl.insertAdjacentHTML('beforeend',`<svg class="line" width="${w}" height="${H}" viewBox="0 0 ${w} ${H}"><path pathLength="1" d="${d}"/></svg>`);
+
+  nodes=[]; bursts=[];
+  MONTHS.forEach((m,i)=>{
+    const y=TOP+i*GAP, x=xs[i], left=i%2===0;
+    NODE_Y[i]=y;
+    const n=document.createElement('button');
+    n.className='node'+(i===0?' origin':'');
+    n.style.setProperty('--c',MONTH_COLORS[i]);
+    n.style.left=x+'px'; n.style.top=y+'px';
+    n.setAttribute('aria-label',m.name);
+    n.addEventListener('click',e=>{e.stopPropagation();toggle(i)});
+    tl.appendChild(n);
+
+    const t=document.createElement('div');
+    t.className='tag';
+    t.style.top=y+'px';
+    if(left){ t.style.right=(w-x+22)+'px'; }
+    else { t.style.left=(x+22)+'px'; }
+    t.innerHTML=(i===0?'START · ':'')+m.name+'<small>'+m.season+" '26</small>";
+    tl.appendChild(t);
+
+    const b=document.createElement('div');
+    b.className='burst'+(openIdx===i?' open':'');
+    b.style.left=x+'px'; b.style.top=y+'px';
+    fillBurst(b,m,i,w,x,y);
+    tl.appendChild(b);
+
+    nodes.push(n); bursts.push(b);
+  });
+  if(selected){ selected=null; updatePanel(); }
+}
+
+// 若這張照片有排版設定，就用設定；否則隨機找不重疊（僅邊角）的位置
+function getOverride(mi,k,w,f,dx){
+  const L=LAYOUT[mi];
+  if(!L||!L.items||!L.items[k]) return null;
+  const it=L.items[k];
+  return {x:it.nx*w*f+dx, y:it.y*f, w:it.nw*w*f, r:it.r};
+}
+
+// 手機版：依這個月份節點的位置，計算縮小比例，讓所有照片都在螢幕內
+function fitScale(mi,w,x){
+  const vw=window.innerWidth;
+  if(vw>600||!LAYOUT[mi]||!LAYOUT[mi].items) return {f:1,dx:0};
+  const sx=(vw-w)/2+x;
+  let lo=Infinity, hi=-Infinity;
+  Object.values(LAYOUT[mi].items).forEach(it=>{
+    const cx=it.nx*w, h=it.nw*w/2;
+    lo=Math.min(lo,cx-h); hi=Math.max(hi,cx+h);
+  });
+  if(lo===Infinity) return {f:1,dx:0};
+  const f=Math.min(1,(vw-24)/(hi-lo));
+  const dx=(vw/2-sx)-((lo+hi)/2)*f;
+  return {f,dx};
+}
+
+function fillBurst(b,m,mi,w,x,y){
+  const fit=fitScale(mi,w,x);
+  const f=fit.f;
+  b.dataset.f=f;
+  b.dataset.dx=fit.dx;
+  const items = m.photos.length ? m.photos : Array.from({length:5},(_,k)=>({ph:true,k}));
+  const base=Math.min(140,Math.round(w*0.3));
+  const half=Math.ceil(items.length/2);
+  const minX=base/2, maxX=w-base/2;
+  const minDy = base*0.5 - y;
+  const maxDy = GAP*1.3;
+  const placed=[];
+
+  const cornerOnly=(c,sz)=>placed.every(p=>{
+    const ox=Math.min(c.r,p.r)-Math.max(c.l,p.l);
+    const oy=Math.min(c.b,p.b)-Math.max(c.t,p.t);
+    if(ox<=0||oy<=0) return true;
+    return ox<sz*0.2 && oy<sz*0.2;
+  });
+
+  const tryPlace=(side,sz)=>{
+    const hw=sz*0.46, hh=sz*0.62;
+    let fallback=null;
+    for(let tries=0; tries<600; tries++){
+      let cx, dy;
+      if(tries<400){
+        cx = side>0 ? rnd(x+sz*0.35, maxX) : rnd(minX, x-sz*0.35);
+        if(side>0 ? cx<=x+sz*0.35 : cx>=x-sz*0.35) continue;
+        dy = rnd(minDy, maxDy);
+      }else{
+        cx = rnd(minX,maxX);
+        dy = rnd(minDy,maxDy);
+      }
+      if(cx<minX||cx>maxX) continue;
+      if(Math.abs(cx-x)<sz*0.45 && Math.abs(dy)<sz*0.5) continue;
+      const c={l:cx-x-hw, r:cx-x+hw, t:dy-hh, b:dy+hh};
+      if(!fallback) fallback={cx,dy,c};
+      if(cornerOnly(c,sz)) return {cx,dy,c,sz};
+    }
+    return null;
+  };
+
+  const spots=items.map((it,k)=>{
+    const ov=getOverride(mi,k,w,f,fit.dx);
+    if(ov){
+      // 有排版設定的照片，照設定擺放；它也會佔位，讓隨機的照片避開它
+      const c={l:ov.x-ov.w*0.46, r:ov.x+ov.w*0.46, t:ov.y-ov.w*0.62, b:ov.y+ov.w*0.62};
+      placed.push(c);
+      return {cx:x+ov.x, dy:ov.y, sz:ov.w, r:ov.r, fixed:true};
+    }
+    const side = k<half ? 1 : -1;
+    let pick=null;
+    for(const f of [1,0.85,0.7,0.58]){
+      pick=tryPlace(side,base*f);
+      if(pick) break;
+    }
+    if(!pick) pick=tryPlace(-side,base*0.58) || {cx:rnd(minX,maxX),dy:rnd(minDy,maxDy),c:{l:0,r:0,t:0,b:0},sz:base*0.58};
+    placed.push(pick.c);
+    return pick;
+  });
+
+  const leftToRight=spots.map((s,k)=>({k,cx:s.cx})).sort((a,b)=>a.cx-b.cx);
+  const rankOf={};
+  leftToRight.forEach((o,i)=>{rankOf[o.k]=i;});
+  items.forEach((it,k)=>{
+    const s=spots[k];
+    const r = s.fixed ? s.r : rnd(-10,10);
+    const sz = s.sz;
+    const el=document.createElement('div');
+    el.className='pc';
+    el.dataset.mi=mi; el.dataset.k=k;
+    setPos(el, s.cx-x, s.dy);
+    el.style.setProperty('--sz',sz+'px');
+    el.style.setProperty('--r',r.toFixed(1)+'deg');
+    el.style.setProperty('--tr',rnd(-9,9).toFixed(1)+'deg');
+    el.style.setProperty('--d',(rankOf[k]*180)+'ms');
+    el.addEventListener('pointerdown',ev=>onDown(ev,el));
+    if(b.classList.contains('open')) el.classList.add('show');
+
+    const tp=it.tape||{};
+    const color=tp.color||TAPE_COLORS[(k+m.name.length)%TAPE_COLORS.length];
+    const text=it.ph? m.name : (it.caption||'');
+    const inner = it.ph
+      ? `<div class="paper" style="clip-path:${tornPolygon()}"><div class="ph" style="background:${COLORS_PH[(k+1)%COLORS_PH.length]}">${m.name}</div></div>`
+      : `<img src="${srcOf(it.src)}" alt="${it.caption||m.name}" draggable="false" loading="lazy" decoding="async">`;
+    el.innerHTML = inner +
+      `<div class="tape" style="background-color:${color}">${text}</div>`;
+    b.appendChild(el);
+  });
+}
+
+function setPos(el,x,y){
+  el.dataset.x=x; el.dataset.y=y;
+  el.style.setProperty('--x',x.toFixed(0)+'px');
+  el.style.setProperty('--y',y.toFixed(0)+'px');
+}
+
+// ===== 排版模式 =====
+function saveEl(el){
+  const mi=+el.dataset.mi, k=+el.dataset.k;
+  const x=+el.dataset.x, y=+el.dataset.y;
+  const w=parseFloat(el.style.getPropertyValue('--sz'))||130;
+  const r=parseFloat(el.style.getPropertyValue('--r'))||0;
+  const f=+(el.parentElement.dataset.f)||1;
+  const dx=+(el.parentElement.dataset.dx)||0;
+  LAYOUT[mi]=LAYOUT[mi]||{items:{}};
+  LAYOUT[mi].items[k]={nx:+((x-dx)/(TLW*f)).toFixed(4), y:Math.round(y/f), nw:+(w/(TLW*f)).toFixed(4), r:+r.toFixed(1)};
+  persist();
+}
+
+function onDown(ev,el){
+  if(!edit) return;
+  ev.preventDefault(); ev.stopPropagation();
+  select(el);
+  const sx=ev.clientX, sy=ev.clientY;
+  const ox=+el.dataset.x, oy=+el.dataset.y;
+  el.setPointerCapture(ev.pointerId);
+  el.style.cursor='grabbing';
+  const move=e=>{
+    setPos(el, ox+(e.clientX-sx), oy+(e.clientY-sy));
+    saveEl(el);
+  };
+  const up=()=>{
+    el.removeEventListener('pointermove',move);
+    el.removeEventListener('pointerup',up);
+    el.removeEventListener('pointercancel',up);
+    el.style.cursor='grab';
+    saveEl(el);
+  };
+  el.addEventListener('pointermove',move);
+  el.addEventListener('pointerup',up);
+  el.addEventListener('pointercancel',up);
+}
+
+function select(el){
+  document.querySelectorAll('.pc.sel').forEach(p=>p.classList.remove('sel'));
+  selected = el ? el : null;
+  if(el) el.classList.add('sel');
+  updatePanel();
+}
+
+function updatePanel(){
+  const sel=document.getElementById('edSel');
+  const sz=document.getElementById('edSz'), r=document.getElementById('edR');
+  if(!selected){
+    sel.textContent='未選取（點一張照片）';
+    return;
+  }
+  const mi=+selected.dataset.mi, k=+selected.dataset.k;
+  sel.textContent=MONTHS[mi].name+' 第 '+(k+1)+' 張';
+  const w=Math.round(parseFloat(selected.style.getPropertyValue('--sz'))||130);
+  const rr=Math.round(parseFloat(selected.style.getPropertyValue('--r'))||0);
+  sz.value=w; r.value=rr;
+  document.getElementById('edSzV').textContent=w;
+  document.getElementById('edRV').textContent=rr;
+}
+
+function enterEdit(){
+  edit=true;
+  document.body.classList.add('editing');
+  document.getElementById('ed').hidden=false;
+  document.getElementById('edBtn').hidden=true;
+  if(openIdx<0) toggle(0);
+}
+function exitEdit(){
+  edit=false;
+  document.body.classList.remove('editing');
+  document.getElementById('ed').hidden=true;
+  document.getElementById('edBtn').hidden=false;
+  select(null);
+}
+
+document.getElementById('edBtn').addEventListener('click',e=>{e.stopPropagation();enterEdit()});
+document.getElementById('edExit').addEventListener('click',e=>{e.stopPropagation();exitEdit()});
+document.getElementById('edSz').addEventListener('input',e=>{
+  if(!selected) return;
+  const v=+e.target.value;
+  selected.style.setProperty('--sz',v+'px');
+  document.getElementById('edSzV').textContent=v;
+  saveEl(selected);
+});
+document.getElementById('edR').addEventListener('input',e=>{
+  if(!selected) return;
+  const v=+e.target.value;
+  selected.style.setProperty('--r',v+'deg');
+  document.getElementById('edRV').textContent=v;
+  saveEl(selected);
+});
+document.getElementById('edDel').addEventListener('click',e=>{
+  e.stopPropagation();
+  if(!selected) return;
+  const mi=+selected.dataset.mi, k=+selected.dataset.k;
+  if(LAYOUT[mi]&&LAYOUT[mi].items) delete LAYOUT[mi].items[k];
+  persist();
+  // 重新隨機排這一個月
+  const b=bursts[mi];
+  b.innerHTML='';
+  fillBurst(b,MONTHS[mi],mi,TLW,NODE_X[mi],NODE_Y[mi]);
+  selected=null; updatePanel();
+});
+document.getElementById('edCopy').addEventListener('click',async e=>{
+  e.stopPropagation();
+  const out=document.getElementById('edOut');
+  const txt='const DEFAULT_LAYOUT = '+JSON.stringify(LAYOUT,null,1)+';';
+  out.value=txt; out.hidden=false; out.select();
+  let msg='已產生設定，請全選文字框內容複製後貼給 Claude。';
+  try{ await navigator.clipboard.writeText(txt); msg='已複製到剪貼簿，請貼給 Claude。'; }catch(err){}
+  document.getElementById('edMsg').textContent=msg;
+});
+
+// ===== 展開 / 收起 =====
+function toggle(i){
+  if(openIdx===i){ if(!edit) close(); return; }
+  close();
+  openIdx=i;
+  nodes[i].classList.add('on');
+  bursts[i].querySelectorAll('img').forEach(im=>{im.loading='eager';});
+  requestAnimationFrame(()=>{bursts[i].classList.add('open'); showSeq(i);});
+}
+let timers=[];
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+function showSeq(i){
+  clearTimers();
+  bursts[i].querySelectorAll('.pc').forEach(el=>{
+    timers.push(setTimeout(()=>el.classList.add('show'),parseFloat(el.style.getPropertyValue('--d'))||0));
+  });
+}
+function close(){
+  clearTimers();
+  if(openIdx>=0){
+    bursts[openIdx].querySelectorAll('.pc.show').forEach(p=>p.classList.remove('show'));
+    nodes[openIdx].classList.remove('on');
+    bursts[openIdx].classList.remove('open');
+  }
+  openIdx=-1;
+}
+document.addEventListener('click',()=>{ if(!edit) close(); });
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!edit)close()});
+const tlEl=document.getElementById('tl');
+const tlIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tlEl.classList.add('in');tlIO.disconnect();}},{threshold:.12});
+tlIO.observe(tlEl);
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{close();build()},150)});
+build();
+</script>
+<button class="sdbtn" id="sdBtn">裝飾排版</button>
+<div class="sdp" id="sdPanel" hidden>
+  <div style="font-weight:900;margin-bottom:6px">裝飾排版：拖曳圖片擺位置</div>
+  <div>目前選取：<b id="sdName">未選取</b></div>
+  <label>大小 <input type="range" id="sdK" min="0.5" max="2" step="0.05" value="1"></label>
+  <label>旋轉 <input type="range" id="sdR" min="-30" max="30" step="1" value="0"></label>
+  <div><button id="sdSave">儲存到此瀏覽器</button><button id="sdCopy">產生設定</button><button id="sdReset">重設</button></div>
+  <div>微調位置：<button id="sdLf">←</button><button id="sdRt">→</button><button id="sdUp">↑</button><button id="sdDn">↓</button></div>
+  <textarea id="sdOut" hidden readonly></textarea>
+</div>
+<script>
+(function(){
+const KEY='winnie-side-v1';
+const SIDE_DEFAULT = {
+ "0df32284a11d23633e4e834bcc0249bb": {"x": -0.1746, "y": 0.3151, "k": 1.55, "r": -5},
+ "40cafe8c7ea0c204b9ab7ec9174e0c3b": {"x": 0.9546, "y": 0.3323, "k": 1.25, "r": 4},
+ "3454f83a4bf00955c9872cf95e6132fd": {"x": -0.1508, "y": 0.7849, "k": 1, "r": -3},
+ "fc47637f0ed31631f0433397a4189289": {"x": 1.0272, "y": 0.6258, "k": 1.15, "r": 3},
+ "b67fc4dcc3cfef565c513aa180ed9369": {"x": -0.0984, "y": 0.5956, "k": 1.5, "r": -4},
+ "09d790c004e7b7547614d37b4a2d1153": {"x": 1.0021, "y": -0.0205, "k": 1.3, "r": -15},
+ "a5c7904bde4ef82ea57f1517f8786db4": {"x": -0.0687, "y": 0.0246, "k": 1.2, "r": -3}
+};
+const NAMES={'0df32284a11d23633e4e834bcc0249bb':'Pooh 看電腦','40cafe8c7ea0c204b9ab7ec9174e0c3b':'聖誕 Pooh','3454f83a4bf00955c9872cf95e6132fd':'收據','fc47637f0ed31631f0433397a4189289':'No-Face','b67fc4dcc3cfef565c513aa180ed9369':'Yupi 軟糖','09d790c004e7b7547614d37b4a2d1153':'The Drama 海報','a5c7904bde4ef82ea57f1517f8786db4':'登機證'};
+const hdr=document.querySelector('.hdr');
+const sides=[...document.querySelectorAll('.sd')];
+const keyOf=e=>e.getAttribute('src').split('/').pop().replace(/\.\w+$/,'');
+const panel=document.getElementById('sdPanel');
+const kIn=document.getElementById('sdK'), rIn=document.getElementById('sdR');
+const nameEl=document.getElementById('sdName'), outEl=document.getElementById('sdOut');
+let selEl=null, editing=false;
+function defaults(){
+  const W=hdr.offsetWidth, H=hdr.offsetHeight, out={};
+  ['.sdL','.sdR'].forEach(sel=>{
+    const col=[...document.querySelectorAll(sel+' .sd')];
+    const total=col.reduce((s,e)=>s+e.offsetHeight,0)+10*(col.length-1);
+    let y=(H-total)/2;
+    col.forEach(e=>{
+      const x=sel==='.sdL'?0:W-e.offsetWidth;
+      out[keyOf(e)]={x:+(x/W).toFixed(4),y:+(y/H).toFixed(4),k:1,r:parseFloat(e.style.getPropertyValue('--r'))||0};
+      y+=e.offsetHeight+10;
+    });
+  });
+  return out;
+}
+function apply(L){
+  sides.forEach(e=>{
+    const p=L[keyOf(e)]; if(!p) return;
+    e.style.left=(p.x*100)+'%'; e.style.top=(p.y*100)+'%';
+    e.dataset.k=p.k; e.style.setProperty('--k',p.k);
+    e.style.setProperty('--r',p.r+'deg');
+  });
+}
+function collect(){
+  const o={};
+  sides.forEach(e=>{o[keyOf(e)]={x:+((parseFloat(e.style.left)||0)/100).toFixed(4),y:+((parseFloat(e.style.top)||0)/100).toFixed(4),k:+(e.dataset.k||1),r:parseFloat(e.style.getPropertyValue('--r'))||0};});
+  return o;
+}
+function init(){
+  let L=null; try{L=JSON.parse(localStorage.getItem(KEY));}catch(_){}
+  apply(L||SIDE_DEFAULT||defaults());
+}
+if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+function select(e){
+  selEl=e;
+  sides.forEach(s=>s.classList.toggle('sdsel',s===e));
+  nameEl.textContent=NAMES[keyOf(e)]||'';
+  kIn.value=e.dataset.k||1;
+  rIn.value=parseFloat(e.style.getPropertyValue('--r'))||0;
+}
+kIn.addEventListener('input',()=>{if(!selEl)return; selEl.dataset.k=kIn.value; selEl.style.setProperty('--k',kIn.value);});
+rIn.addEventListener('input',()=>{if(!selEl)return; selEl.style.setProperty('--r',rIn.value+'deg');});
+sides.forEach(e=>{
+  e.addEventListener('pointerdown',ev=>{
+    if(!editing) return;
+    ev.preventDefault();
+    select(e);
+    e.setPointerCapture(ev.pointerId);
+    const sx=ev.clientX, sy=ev.clientY, l0=(parseFloat(e.style.left)||0)/100*hdr.offsetWidth, t0=(parseFloat(e.style.top)||0)/100*hdr.offsetHeight;
+    const move=m=>{
+      const nl=Math.min(Math.max(l0+m.clientX-sx,-hdr.offsetWidth*0.35),hdr.offsetWidth*1.3-e.offsetWidth);
+      const nt=Math.min(Math.max(t0+m.clientY-sy,-hdr.offsetHeight*0.2),hdr.offsetHeight*1.05-e.offsetHeight);
+      e.style.left=(nl/hdr.offsetWidth*100)+'%';
+      e.style.top=(nt/hdr.offsetHeight*100)+'%';
+    };
+    const up=()=>{e.removeEventListener('pointermove',move); e.removeEventListener('pointerup',up);};
+    e.addEventListener('pointermove',move);
+    e.addEventListener('pointerup',up);
+  });
+});
+document.getElementById('sdBtn').addEventListener('click',()=>{
+  editing=!editing;
+  document.body.classList.toggle('sdedit',editing);
+  panel.hidden=!editing;
+  if(!editing){selEl=null; sides.forEach(s=>s.classList.remove('sdsel')); outEl.hidden=true;}
+});
+document.getElementById('sdSave').addEventListener('click',()=>{
+  localStorage.setItem(KEY,JSON.stringify(collect()));
+  outEl.hidden=false; outEl.value='已儲存到這個瀏覽器（重新整理後仍保留）';
+});
+document.getElementById('sdCopy').addEventListener('click',()=>{
+  outEl.hidden=false;
+  outEl.value='const SIDE_DEFAULT = '+JSON.stringify(collect(),null,1)+';';
+  outEl.select();
+});
+const nudge=(dx,dy)=>{
+  if(!selEl) return;
+  const W=hdr.offsetWidth, H=hdr.offsetHeight;
+  const l=(parseFloat(selEl.style.left)||0)/100*W+dx, t=(parseFloat(selEl.style.top)||0)/100*H+dy;
+  selEl.style.left=(Math.min(Math.max(l,-W*0.35),W*1.3-selEl.offsetWidth)/W*100)+'%';
+  selEl.style.top=(Math.min(Math.max(t,-H*0.2),H*1.05-selEl.offsetHeight)/H*100)+'%';
+};
+document.getElementById('sdLf').addEventListener('click',()=>nudge(-8,0));
+document.getElementById('sdRt').addEventListener('click',()=>nudge(8,0));
+document.getElementById('sdUp').addEventListener('click',()=>nudge(0,-8));
+document.getElementById('sdDn').addEventListener('click',()=>nudge(0,8));
+document.getElementById('sdReset').addEventListener('click',()=>{
+  localStorage.removeItem(KEY);
+  apply(SIDE_DEFAULT||defaults());
+});
+})();
+</script>
+</body>
+</html>
